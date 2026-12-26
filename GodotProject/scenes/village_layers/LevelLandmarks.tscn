@@ -1,0 +1,333 @@
+[gd_scene format=3]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tnlq7"]
+albedo_color = Color(0.34, 0.22, 0.12, 1)
+roughness = 0.88
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_18f4v"]
+top_radius = 0.08
+bottom_radius = 0.11
+height = 2.4
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bfj5n"]
+albedo_color = Color(0.48, 0.33, 0.19, 1)
+roughness = 0.82
+
+[sub_resource type="BoxMesh" id="BoxMesh_xhg0s"]
+size = Vector3(1.55, 0.72, 0.08)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_5rq5m"]
+height = 2.4
+radius = 0.14
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_88eqn"]
+top_radius = 0.08
+bottom_radius = 0.11
+height = 2.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_cmw2y"]
+size = Vector3(1.55, 0.72, 0.08)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_oy37c"]
+height = 2.4
+radius = 0.14
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_rghuc"]
+top_radius = 0.08
+bottom_radius = 0.11
+height = 2.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_xj5uq"]
+size = Vector3(1.55, 0.72, 0.08)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_elbpd"]
+height = 2.4
+radius = 0.14
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_m3h1f"]
+top_radius = 0.08
+bottom_radius = 0.11
+height = 2.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_7s42j"]
+size = Vector3(1.55, 0.72, 0.08)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_tlfmr"]
+height = 2.4
+radius = 0.14
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_gho16"]
+top_radius = 0.08
+bottom_radius = 0.11
+height = 2.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_o7cll"]
+size = Vector3(1.55, 0.72, 0.08)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_13oy8"]
+height = 2.4
+radius = 0.14
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3etvb"]
+albedo_color = Color(0.42, 0.41, 0.39, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="BoxMesh_pi0ff"]
+size = Vector3(4.2, 0.08, 3.6)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_i7gbs"]
+albedo_color = Color(0.58, 0.11, 0.12, 1)
+roughness = 0.85
+
+[sub_resource type="BoxMesh" id="BoxMesh_2ty5a"]
+size = Vector3(3.4, 0.03, 2.8)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_qsidd"]
+top_radius = 1.4
+bottom_radius = 1.65
+height = 0.14
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_i3g3c"]
+top_radius = 1.15
+bottom_radius = 1.35
+height = 0.22
+
+[node name="LevelLandmarks" type="Node3D" unique_id=283808280]
+
+[node name="Signpost_TownSquare_North" type="Node3D" parent="." unique_id=52420661]
+transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, -4.5, -2.3449821, -72)
+
+[node name="Post" type="MeshInstance3D" parent="Signpost_TownSquare_North" unique_id=1042992364]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+material_override = SubResource("StandardMaterial3D_tnlq7")
+mesh = SubResource("CylinderMesh_18f4v")
+
+[node name="Signboard" type="MeshInstance3D" parent="Signpost_TownSquare_North" unique_id=334284376]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.08)
+material_override = SubResource("StandardMaterial3D_bfj5n")
+mesh = SubResource("BoxMesh_xhg0s")
+
+[node name="LabelFront" type="Label3D" parent="Signpost_TownSquare_North" unique_id=700368985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.13)
+modulate = Color(1, 0.94, 0.78, 1)
+text = "<-- Castle Keep
+^ North Pier
+--> Tavern & Forge"
+font_size = 28
+outline_size = 6
+
+[node name="LabelBack" type="Label3D" parent="Signpost_TownSquare_North" unique_id=1300807010]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2, 0.03)
+modulate = Color(1, 0.94, 0.78, 1)
+text = "<-- Castle Keep
+^ North Pier
+--> Tavern & Forge"
+font_size = 28
+outline_size = 6
+
+[node name="Collider" type="StaticBody3D" parent="Signpost_TownSquare_North" unique_id=1815480704]
+
+[node name="@CollisionShape3D@264" type="CollisionShape3D" parent="Signpost_TownSquare_North/Collider" unique_id=1776114276]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("CylinderShape3D_5rq5m")
+
+[node name="Signpost_TownSquare_South" type="Node3D" parent="." unique_id=172383139]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, -2.8, -2.3449821, -56)
+
+[node name="Post" type="MeshInstance3D" parent="Signpost_TownSquare_South" unique_id=1955870823]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+material_override = SubResource("StandardMaterial3D_tnlq7")
+mesh = SubResource("CylinderMesh_88eqn")
+
+[node name="Signboard" type="MeshInstance3D" parent="Signpost_TownSquare_South" unique_id=68344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.08)
+material_override = SubResource("StandardMaterial3D_bfj5n")
+mesh = SubResource("BoxMesh_cmw2y")
+
+[node name="LabelFront" type="Label3D" parent="Signpost_TownSquare_South" unique_id=2012917533]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.13)
+modulate = Color(1, 0.94, 0.78, 1)
+text = "v South Farms
+--> Guard Barracks
+<-- Healing House"
+font_size = 28
+outline_size = 6
+
+[node name="LabelBack" type="Label3D" parent="Signpost_TownSquare_South" unique_id=1350558019]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2, 0.03)
+modulate = Color(1, 0.94, 0.78, 1)
+text = "v South Farms
+--> Guard Barracks
+<-- Healing House"
+font_size = 28
+outline_size = 6
+
+[node name="Collider" type="StaticBody3D" parent="Signpost_TownSquare_South" unique_id=1010652946]
+
+[node name="@CollisionShape3D@265" type="CollisionShape3D" parent="Signpost_TownSquare_South/Collider" unique_id=1027107952]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("CylinderShape3D_oy37c")
+
+[node name="Signpost_EastBridge" type="Node3D" parent="." unique_id=1886778233]
+transform = Transform3D(-4.371139e-08, 0, -1, 0, 1, 0, 1, 0, -4.371139e-08, 77, -1.6918803, -25)
+
+[node name="Post" type="MeshInstance3D" parent="Signpost_EastBridge" unique_id=727071648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+material_override = SubResource("StandardMaterial3D_tnlq7")
+mesh = SubResource("CylinderMesh_rghuc")
+
+[node name="Signboard" type="MeshInstance3D" parent="Signpost_EastBridge" unique_id=381388697]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.08)
+material_override = SubResource("StandardMaterial3D_bfj5n")
+mesh = SubResource("BoxMesh_xj5uq")
+
+[node name="LabelFront" type="Label3D" parent="Signpost_EastBridge" unique_id=701908117]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.13)
+modulate = Color(1, 0.94, 0.78, 1)
+text = "<-- Walled City
+--> East Farms & Woods"
+font_size = 28
+outline_size = 6
+
+[node name="LabelBack" type="Label3D" parent="Signpost_EastBridge" unique_id=1391211327]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2, 0.03)
+modulate = Color(1, 0.94, 0.78, 1)
+text = "<-- Walled City
+--> East Farms & Woods"
+font_size = 28
+outline_size = 6
+
+[node name="Collider" type="StaticBody3D" parent="Signpost_EastBridge" unique_id=1240755201]
+
+[node name="@CollisionShape3D@266" type="CollisionShape3D" parent="Signpost_EastBridge/Collider" unique_id=1642280333]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("CylinderShape3D_elbpd")
+
+[node name="Signpost_SouthBridge" type="Node3D" parent="." unique_id=1273539699]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, -2.2513838, 49)
+
+[node name="Post" type="MeshInstance3D" parent="Signpost_SouthBridge" unique_id=2088694178]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+material_override = SubResource("StandardMaterial3D_tnlq7")
+mesh = SubResource("CylinderMesh_m3h1f")
+
+[node name="Signboard" type="MeshInstance3D" parent="Signpost_SouthBridge" unique_id=1831270719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.08)
+material_override = SubResource("StandardMaterial3D_bfj5n")
+mesh = SubResource("BoxMesh_7s42j")
+
+[node name="LabelFront" type="Label3D" parent="Signpost_SouthBridge" unique_id=875794607]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.13)
+modulate = Color(1, 0.94, 0.78, 1)
+text = "^ Town Square
+v South Farms & Woods"
+font_size = 28
+outline_size = 6
+
+[node name="LabelBack" type="Label3D" parent="Signpost_SouthBridge" unique_id=1851186842]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2, 0.03)
+modulate = Color(1, 0.94, 0.78, 1)
+text = "^ Town Square
+v South Farms & Woods"
+font_size = 28
+outline_size = 6
+
+[node name="Collider" type="StaticBody3D" parent="Signpost_SouthBridge" unique_id=378542223]
+
+[node name="@CollisionShape3D@267" type="CollisionShape3D" parent="Signpost_SouthBridge/Collider" unique_id=359509365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("CylinderShape3D_tlfmr")
+
+[node name="Signpost_CastleRoad" type="Node3D" parent="." unique_id=1853481688]
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -124, 0.92130506, -94.1)
+
+[node name="Post" type="MeshInstance3D" parent="Signpost_CastleRoad" unique_id=1418594437]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+material_override = SubResource("StandardMaterial3D_tnlq7")
+mesh = SubResource("CylinderMesh_gho16")
+
+[node name="Signboard" type="MeshInstance3D" parent="Signpost_CastleRoad" unique_id=1191832702]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.08)
+material_override = SubResource("StandardMaterial3D_bfj5n")
+mesh = SubResource("BoxMesh_o7cll")
+
+[node name="LabelFront" type="Label3D" parent="Signpost_CastleRoad" unique_id=502778863]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0.13)
+modulate = Color(1, 0.94, 0.78, 1)
+text = "<-- Royal Castle Keep
+--> Town Square"
+font_size = 28
+outline_size = 6
+
+[node name="LabelBack" type="Label3D" parent="Signpost_CastleRoad" unique_id=101477048]
+transform = Transform3D(-1, 0, -8.742278e-08, 0, 1, 0, 8.742278e-08, 0, -1, 0, 2, 0.03)
+modulate = Color(1, 0.94, 0.78, 1)
+text = "<-- Royal Castle Keep
+--> Town Square"
+font_size = 28
+outline_size = 6
+
+[node name="Collider" type="StaticBody3D" parent="Signpost_CastleRoad" unique_id=96641542]
+
+[node name="@CollisionShape3D@268" type="CollisionShape3D" parent="Signpost_CastleRoad/Collider" unique_id=1749190067]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
+shape = SubResource("CylinderShape3D_13oy8")
+
+[node name="CastleRoyalDais" type="Node3D" parent="." unique_id=212572136]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -137.5, 4.7915816, -50.6)
+
+[node name="StoneSlab" type="MeshInstance3D" parent="CastleRoyalDais" unique_id=1742587899]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04, 0)
+material_override = SubResource("StandardMaterial3D_3etvb")
+mesh = SubResource("BoxMesh_pi0ff")
+
+[node name="RoyalCarpet" type="MeshInstance3D" parent="CastleRoyalDais" unique_id=1467637724]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.085, 0)
+material_override = SubResource("StandardMaterial3D_i7gbs")
+mesh = SubResource("BoxMesh_2ty5a")
+
+[node name="ForestHerbalistAltar" type="Node3D" parent="." unique_id=989376004]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210.37, 6.2694573, 22.04)
+
+[node name="AltarRing" type="MeshInstance3D" parent="ForestHerbalistAltar" unique_id=1809168075]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.07, 0)
+material_override = SubResource("StandardMaterial3D_3etvb")
+mesh = SubResource("CylinderMesh_qsidd")
+
+[node name="WatchtowerBeaconBase" type="Node3D" parent="." unique_id=180005072]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137.4, 0.809344, -243.2)
+
+[node name="BrazierStoneBase" type="MeshInstance3D" parent="WatchtowerBeaconBase" unique_id=2100835133]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
+material_override = SubResource("StandardMaterial3D_3etvb")
+mesh = SubResource("CylinderMesh_i3g3c")
+
+[node name="BlacksmithForgeGlow" type="OmniLight3D" parent="." unique_id=1311229112]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.11, -0.5801918, -109.61)
+light_color = Color(1, 0.48, 0.18, 1)
+light_energy = 1.6
+omni_range = 12.0
+
+[node name="TavernHearthGlow" type="OmniLight3D" parent="." unique_id=1288027766]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.36, 0.23451786, -98.03)
+light_color = Color(1, 0.7, 0.32, 1)
+light_energy = 1.4
+omni_range = 13.0
+
+[node name="CastleKeepRoyalGlow" type="OmniLight3D" parent="." unique_id=166733264]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -137.5, 6.591582, -50.6)
+light_color = Color(1, 0.85, 0.55, 1)
+light_energy = 1.5
+omni_range = 14.0
+
+[node name="ForestShrineGlow" type="OmniLight3D" parent="." unique_id=574461819]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 210.37, 8.069457, 22.04)
+light_color = Color(0.28, 0.95, 0.58, 1)
+light_energy = 1.8
+omni_range = 10.0
+
+[node name="WatchtowerBeaconGlow" type="OmniLight3D" parent="." unique_id=1460416602]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 137.4, 2.609344, -243.2)
+light_color = Color(1, 0.6, 0.2, 1)
+light_energy = 2.2
+omni_range = 18.0

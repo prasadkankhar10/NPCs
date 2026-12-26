@@ -1,0 +1,28 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://rrf0kve74iml" path="res://assets/models/village_map/village_showcase_platform.glb" id="1_showcase"]
+[ext_resource type="PackedScene" uid="uid://chncjvb11b54e" path="res://assets/characters/Adventurer.glb" id="2_ref_player"]
+[ext_resource type="PackedScene" uid="uid://cjdgrkyc4hk88" path="res://assets/characters/Farmer.glb" id="3_ref_farmer"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_showcase_floor"]
+size = Vector3(170, 0.5, 240)
+
+[node name="BuildingShowcase" type="Node3D"]
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.734357, -0.674607, -0.0750061, 0.459042, 0.412198, 0.787003, -0.5, -0.612372, 0.612373, 0, 40, 0)
+shadow_enabled = true
+
+[node name="BuildingShowcasePlatform" parent="." instance=ExtResource("1_showcase")]
+
+[node name="ShowcaseFloorBody" type="StaticBody3D" parent="BuildingShowcasePlatform"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 75, -0.25, 108)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BuildingShowcasePlatform/ShowcaseFloorBody"]
+shape = SubResource("BoxShape3D_showcase_floor")
+
+[node name="Showcase_Ref_Player" parent="BuildingShowcasePlatform" instance=ExtResource("2_ref_player")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -4, 0, -4)
+
+[node name="Showcase_Ref_NPC" parent="BuildingShowcasePlatform" instance=ExtResource("3_ref_farmer")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, -2, 0, -4)

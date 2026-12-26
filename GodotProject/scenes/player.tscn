@@ -1,0 +1,41 @@
+[gd_scene format=3 uid="uid://b8xq4k1nvwp5m"]
+
+[ext_resource type="Script" path="res://scripts/player.gd" id="1_playr"]
+[ext_resource type="PackedScene" path="res://assets/characters/Adventurer.glb" id="2_adventurer"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_player"]
+radius = 0.35
+height = 1.8
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_cam"]
+radius = 0.12
+
+[node name="Player" type="CharacterBody3D" unique_id=741852963]
+collision_layer = 2
+collision_mask = 1
+floor_snap_length = 0.3
+script = ExtResource("1_playr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=987654321]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_player")
+
+[node name="VisualModel" type="Node3D" parent="." unique_id=123456789]
+
+[node name="Adventurer" parent="VisualModel" instance=ExtResource("2_adventurer")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 0, 0, 0)
+
+[node name="CameraPivot" type="Node3D" parent="." unique_id=678901234]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="SpringArm3D" type="SpringArm3D" parent="CameraPivot" unique_id=789012345]
+transform = Transform3D(1, 0, 0, 0, 0.965926, 0.258819, 0, -0.258819, 0.965926, 0, 0, 0)
+shape = SubResource("SphereShape3D_cam")
+spring_length = 3.5
+margin = 0.15
+
+[node name="Camera3D" type="Camera3D" parent="CameraPivot/SpringArm3D" unique_id=890123456]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+current = true
+fov = 75.0
+far = 800.0

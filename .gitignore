@@ -1,0 +1,27 @@
+# Build & C++ intermediates
+build/
+godot-cpp/
+*.obj
+*.o
+*.lib
+*.exp
+*.dll
+*.pdb
+.sconsign.dblite
+
+# Godot cache
+GodotProject/.godot/
+
+# Large raw source blends (tracked separately / OneDrive)
+3d_models/
+*.blend
+*.blend1
+*.glb
+*.gltf
+*.bin
+*.png
+*.jpg
+*.import
+
+# Exceeds GitHub 100MB limit (161MB text scene with embedded geometry; tracked locally/OneDrive)
+GodotProject/scenes/village_layers/VillageHouses.tscn

@@ -1,0 +1,218 @@
+[gd_scene load_steps=28 format=3]
+
+[ext_resource type="PackedScene" path="res://assets/props/custom/blacksmith_forge/Coal_Forge.glb" id="1_cf"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/blacksmith_forge/Chimney_Hood.glb" id="2_ch"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/blacksmith_forge/Anvil_And_Stand.glb" id="3_av"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/blacksmith_forge/Forge_Bellows.glb" id="4_fb"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/blacksmith_forge/Quenching_Trough.glb" id="5_qt"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/blacksmith_forge/Forge_Tool_Rack.glb" id="6_tr"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/blacksmith_forge/Coal_Bin.glb" id="7_cb"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/blacksmith_forge/Iron_Ingot_Stack.glb" id="8_ig"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/blacksmith_forge/Grindstone_Wheel.glb" id="9_gw"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/blacksmith_forge/Blacksmith_Workbench.glb" id="10_wb"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/blacksmith_forge/Post_Vise_Stand.glb" id="11_pv"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/blacksmith_forge/Apprentice_Anvil.glb" id="12_aa"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/blacksmith_forge/Weapon_Display_Rack.glb" id="13_wr"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/blacksmith_forge/Order_Counter.glb" id="14_oc"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/blacksmith_forge/Blacksmith_Sign.glb" id="15_bs"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/blacksmith_forge/Forge_Bench.glb" id="16_bn"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/blacksmith_forge/Ore_Wheelbarrow.glb" id="17_ow"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/blacksmith_forge/Scrap_Iron_Barrel.glb" id="18_sb"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/blacksmith_forge/Water_Barrel.glb" id="19_wl"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/blacksmith_forge/Finished_Order_Crate.glb" id="20_fc"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/blacksmith_forge/Forge_Lantern_Post.glb" id="21_lp"]
+
+[sub_resource type="Environment" id="Environment_1"]
+background_mode = 1
+background_color = Color(0.18, 0.2, 0.24, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.75, 0.78, 0.85, 1)
+ambient_light_energy = 0.55
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_ground"]
+size = Vector2(20, 16)
+
+[sub_resource type="StandardMaterial3D" id="Mat_ground"]
+albedo_color = Color(0.36, 0.33, 0.3, 1)
+roughness = 0.92
+
+[sub_resource type="BoxMesh" id="BoxMesh_zone_hot"]
+size = Vector3(7.6, 0.02, 5.2)
+
+[sub_resource type="StandardMaterial3D" id="Mat_zone_hot"]
+albedo_color = Color(0.45, 0.28, 0.22, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_zone_finish"]
+size = Vector3(6.2, 0.02, 6.8)
+
+[sub_resource type="StandardMaterial3D" id="Mat_zone_finish"]
+albedo_color = Color(0.28, 0.33, 0.38, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_zone_customer"]
+size = Vector3(11.6, 0.02, 3.6)
+
+[sub_resource type="StandardMaterial3D" id="Mat_zone_customer"]
+albedo_color = Color(0.34, 0.38, 0.29, 1)
+roughness = 0.95
+
+[sub_resource type="BoxMesh" id="BoxMesh_backwall"]
+size = Vector3(15.0, 3.0, 0.35)
+
+[sub_resource type="StandardMaterial3D" id="Mat_wall"]
+albedo_color = Color(0.42, 0.38, 0.34, 1)
+roughness = 0.9
+
+[node name="BlacksmithForgeExample" type="Node3D"]
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_1")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.819152, -0.40558, 0.40558, 0, 0.707107, 0.707107, -0.573576, -0.579228, 0.579228, 0, 10, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.25
+shadow_enabled = true
+
+[node name="OverviewCamera" type="Camera3D" parent="."]
+transform = Transform3D(0.951057, -0.157435, 0.266022, 0, 0.860646, 0.509204, -0.309017, -0.484282, 0.818523, 3.8, 7.6, 11.8)
+current = true
+fov = 52.0
+
+[node name="Ground" type="MeshInstance3D" parent="."]
+mesh = SubResource("PlaneMesh_ground")
+surface_material_override/0 = SubResource("Mat_ground")
+
+[node name="BackWallGuide" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -5.2)
+mesh = SubResource("BoxMesh_backwall")
+surface_material_override/0 = SubResource("Mat_wall")
+
+[node name="ZonePads" type="Node3D" parent="."]
+
+[node name="HotZonePad" type="MeshInstance3D" parent="ZonePads"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 0.01, -2.0)
+mesh = SubResource("BoxMesh_zone_hot")
+surface_material_override/0 = SubResource("Mat_zone_hot")
+
+[node name="HotZoneLabel" type="Label3D" parent="ZonePads"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.6, 3.9, -2.0)
+billboard = 1
+text = "HOT ZONE (Master Smith + Bellows)"
+font_size = 44
+outline_size = 10
+
+[node name="FinishZonePad" type="MeshInstance3D" parent="ZonePads"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 0.01, -1.2)
+mesh = SubResource("BoxMesh_zone_finish")
+surface_material_override/0 = SubResource("Mat_zone_finish")
+
+[node name="FinishZoneLabel" type="Label3D" parent="ZonePads"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.4, 2.9, -1.2)
+billboard = 1
+text = "FINISH ZONE (2-3 Smiths / Apprentices)"
+font_size = 44
+outline_size = 10
+
+[node name="CustomerZonePad" type="MeshInstance3D" parent="ZonePads"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 0.01, 3.6)
+mesh = SubResource("BoxMesh_zone_customer")
+surface_material_override/0 = SubResource("Mat_zone_customer")
+
+[node name="CustomerZoneLabel" type="Label3D" parent="ZonePads"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2, 2.7, 3.6)
+billboard = 1
+text = "CUSTOMER ZONE (Guards / Farmers)"
+font_size = 44
+outline_size = 10
+
+[node name="HotZoneProps" type="Node3D" parent="."]
+
+[node name="Coal_Forge" parent="HotZoneProps" instance=ExtResource("1_cf")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.0, 0, -3.5)
+
+[node name="Chimney_Hood" parent="HotZoneProps/Coal_Forge" instance=ExtResource("2_ch")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+
+[node name="ForgeLight" type="OmniLight3D" parent="HotZoneProps/Coal_Forge"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0.15)
+light_color = Color(1, 0.48, 0.14, 1)
+light_energy = 4.2
+omni_range = 7.0
+
+[node name="Forge_Bellows" parent="HotZoneProps" instance=ExtResource("4_fb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.55, 0, -3.5)
+
+[node name="Anvil_And_Stand" parent="HotZoneProps" instance=ExtResource("3_av")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 1.2, 0, -1.0)
+
+[node name="Quenching_Trough" parent="HotZoneProps" instance=ExtResource("5_qt")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, 3.3, 0, -1.1)
+
+[node name="Coal_Bin" parent="HotZoneProps" instance=ExtResource("7_cb")]
+transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, 5.2, 0, -3.0)
+
+[node name="Iron_Ingot_Stack" parent="HotZoneProps" instance=ExtResource("8_ig")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1, 0, -3.3)
+
+[node name="FinishZoneProps" type="Node3D" parent="."]
+
+[node name="Blacksmith_Workbench" parent="FinishZoneProps" instance=ExtResource("10_wb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.0, 0, -3.7)
+
+[node name="Forge_Tool_Rack" parent="FinishZoneProps" instance=ExtResource("6_tr")]
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, -6.5, 0, -2.5)
+
+[node name="Grindstone_Wheel" parent="FinishZoneProps" instance=ExtResource("9_gw")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -5.8, 0, -0.1)
+
+[node name="Post_Vise_Stand" parent="FinishZoneProps" instance=ExtResource("11_pv")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -3.2, 0, -0.8)
+
+[node name="Apprentice_Anvil" parent="FinishZoneProps" instance=ExtResource("12_aa")]
+transform = Transform3D(0.866025, 0, -0.5, 0, 1, 0, 0.5, 0, 0.866025, -1.9, 0, -1.3)
+
+[node name="Water_Barrel" parent="FinishZoneProps" instance=ExtResource("19_wl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.9, 0, -0.6)
+
+[node name="Scrap_Iron_Barrel" parent="FinishZoneProps" instance=ExtResource("18_sb")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.4, 0, -0.8)
+
+[node name="Ore_Wheelbarrow" parent="FinishZoneProps" instance=ExtResource("17_ow")]
+transform = Transform3D(0.866025, 0, 0.5, 0, 1, 0, -0.5, 0, 0.866025, 6.4, 0, -1.4)
+
+[node name="CustomerZoneProps" type="Node3D" parent="."]
+
+[node name="Order_Counter" parent="CustomerZoneProps" instance=ExtResource("14_oc")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.4, 0, 2.8)
+
+[node name="Weapon_Display_Rack" parent="CustomerZoneProps" instance=ExtResource("13_wr")]
+transform = Transform3D(0.965926, 0, 0.258819, 0, 1, 0, -0.258819, 0, 0.965926, -3.6, 0, 3.0)
+
+[node name="Finished_Order_Crate" parent="CustomerZoneProps" instance=ExtResource("20_fc")]
+transform = Transform3D(0.939693, 0, -0.34202, 0, 1, 0, 0.34202, 0, 0.939693, 1.8, 0, 2.9)
+
+[node name="Forge_Bench" parent="CustomerZoneProps" instance=ExtResource("16_bn")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 3.9, 0, 3.2)
+
+[node name="Blacksmith_Sign" parent="CustomerZoneProps" instance=ExtResource("15_bs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.8, 1.8, -4.9)
+
+[node name="Forge_Lantern_Post_Left" parent="CustomerZoneProps" instance=ExtResource("21_lp")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.2, 0, 4.4)
+
+[node name="LanternLightL" type="OmniLight3D" parent="CustomerZoneProps/Forge_Lantern_Post_Left"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 2.0, 0)
+light_color = Color(1, 0.62, 0.24, 1)
+light_energy = 2.6
+omni_range = 7.0
+
+[node name="Forge_Lantern_Post_Right" parent="CustomerZoneProps" instance=ExtResource("21_lp")]
+transform = Transform3D(-1, 0, 0, 0, 1, 0, 0, 0, -1, 5.8, 0, 4.4)
+
+[node name="LanternLightR" type="OmniLight3D" parent="CustomerZoneProps/Forge_Lantern_Post_Right"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 2.0, 0)
+light_color = Color(1, 0.62, 0.24, 1)
+light_energy = 2.6
+omni_range = 7.0
