@@ -7,7 +7,28 @@
 [ext_resource type="Terrain3DAssets" uid="uid://f6bsciykimjf" path="res://terrain_data/terrain_assets.tres" id="6_tassets"]
 [ext_resource type="PackedScene" path="res://scenes/village_layers/VillageHouses.tscn" id="7_houses"]
 [ext_resource type="PackedScene" path="res://scenes/village_layers/VillageNature.tscn" id="8_nature"]
+[ext_resource type="PackedScene" path="res://scenes/town_square_presets_container.tscn" id="ts_presets_cont"]
+[ext_resource type="PackedScene" uid="uid://d3e5d4spvr1ty" path="res://assets/props/custom/blacksmith_forge/Water_Barrel.glb" id="10_ik5ua"]
 [ext_resource type="Script" uid="uid://bpnoauaju3a0p" path="res://scripts/temp_coord_probe.gd" id="10_probe"]
+[ext_resource type="PackedScene" uid="uid://b8kwp88eeb7ll" path="res://assets/props/custom/blacksmith_forge/Ore_Wheelbarrow.glb" id="11_dwyyi"]
+[ext_resource type="PackedScene" uid="uid://dsvnbcsvqvj2i" path="res://assets/props/custom/blacksmith_forge/Anvil_And_Stand.glb" id="92_2qpqv"]
+[ext_resource type="PackedScene" uid="uid://bbbi34plw5gmr" path="res://assets/props/custom/blacksmith_forge/Chimney_Hood.glb" id="93_fvxui"]
+[ext_resource type="PackedScene" uid="uid://duhgr60ba1y4e" path="res://assets/props/custom/blacksmith_forge/Coal_Bin.glb" id="94_rom76"]
+[ext_resource type="PackedScene" uid="uid://dsvwaw3cfsjgw" path="res://assets/props/custom/blacksmith_forge/Coal_Forge.glb" id="95_4boyk"]
+[ext_resource type="PackedScene" uid="uid://dmceon3rfu8kk" path="res://assets/props/custom/blacksmith_forge/Forge_Bellows.glb" id="96_nostk"]
+[ext_resource type="PackedScene" uid="uid://re1fuiteo30l" path="res://assets/props/custom/blacksmith_forge/Forge_Tool_Rack.glb" id="97_oycyi"]
+[ext_resource type="PackedScene" uid="uid://bu4q1dfxcbq0q" path="res://assets/props/custom/blacksmith_forge/Iron_Ingot_Stack.glb" id="98_7yoa2"]
+[ext_resource type="PackedScene" uid="uid://b4mbf33o5ycti" path="res://assets/props/custom/blacksmith_forge/Quenching_Trough.glb" id="99_qjw4a"]
+[ext_resource type="PackedScene" uid="uid://dj3xu803uoi3a" path="res://assets/props/custom/blacksmith_forge/Blacksmith_Workbench.glb" id="101_bymbn"]
+[ext_resource type="PackedScene" uid="uid://b0ont1x15w5np" path="res://assets/props/custom/blacksmith_forge/Grindstone_Wheel.glb" id="103_crmuf"]
+[ext_resource type="PackedScene" uid="uid://c34516e3oxsdd" path="res://assets/props/custom/blacksmith_forge/Post_Vise_Stand.glb" id="104_4ymsk"]
+[ext_resource type="PackedScene" uid="uid://xpqlf81ni5a7" path="res://assets/props/custom/blacksmith_forge/Apprentice_Anvil.glb" id="105_e1v2u"]
+[ext_resource type="PackedScene" uid="uid://djxwx1juan57i" path="res://assets/props/custom/blacksmith_forge/Order_Counter.glb" id="106_a1ivc"]
+[ext_resource type="PackedScene" uid="uid://dsfw2xih6qm7u" path="res://assets/props/custom/blacksmith_forge/Weapon_Display_Rack.glb" id="107_eb8hq"]
+[ext_resource type="PackedScene" uid="uid://c7grngsnqmc0d" path="res://assets/props/custom/blacksmith_forge/Finished_Order_Crate.glb" id="108_cwqd2"]
+[ext_resource type="PackedScene" uid="uid://b8a831kkrcsoj" path="res://assets/props/custom/blacksmith_forge/Forge_Bench.glb" id="109_7ldex"]
+[ext_resource type="PackedScene" uid="uid://dgfnwxso5cat2" path="res://assets/props/custom/blacksmith_forge/Forge_Lantern_Post.glb" id="110_7ay6k"]
+[ext_resource type="PackedScene" uid="uid://dq0hs0fj5c0v8" path="res://assets/props/custom/blacksmith_forge/Scrap_Iron_Barrel.glb" id="111_dtn1s"]
 [ext_resource type="Script" uid="uid://diqvs3vb7oduw" path="res://scripts/village_props_manager.gd" id="gp_1_7cm0y"]
 [ext_resource type="PackedScene" uid="uid://buw8jlxupokdb" path="res://assets/props/fantasy_megakit/Stall_Empty.gltf" id="gp_2_nnfo0"]
 [ext_resource type="PackedScene" uid="uid://d27u2wrgq5fkk" path="res://assets/props/fantasy_megakit/Pouch_Large.gltf" id="gp_3_7able"]
@@ -35,22 +56,10 @@
 [ext_resource type="PackedScene" uid="uid://b4cooncu3wdmh" path="res://assets/props/fantasy_megakit/CandleStick_Triple.gltf" id="gp_25_w6rf8"]
 [ext_resource type="PackedScene" uid="uid://b8bv3dm0h25ay" path="res://assets/props/medieval_village/Well.glb" id="gp_26_nsadw"]
 [ext_resource type="PackedScene" uid="uid://ckhc0yss8yexu" path="res://assets/props/medieval_village/Bonfire_Lit.glb" id="gp_27_wxa2b"]
-[ext_resource type="PackedScene" uid="uid://bt5vnjn8xy7bu" path="res://assets/props/fantasy_megakit/Anvil_Log.gltf" id="gp_28_x11ri"]
-[ext_resource type="PackedScene" uid="uid://cjxjcubj8d5m5" path="res://assets/props/fantasy_megakit/Whetstone.gltf" id="gp_29_f433x"]
-[ext_resource type="PackedScene" uid="uid://bqw6tyi1h6g5x" path="res://assets/props/kaykit_tools/grindstone.gltf" id="gp_30_nfhgx"]
-[ext_resource type="PackedScene" uid="uid://bl3doy4x00dnv" path="res://assets/props/fantasy_megakit/Sword_Bronze.gltf" id="gp_31_qoj6e"]
-[ext_resource type="PackedScene" uid="uid://31ns62rhyesf" path="res://assets/props/fantasy_megakit/Axe_Bronze.gltf" id="gp_32_erfqp"]
-[ext_resource type="PackedScene" uid="uid://cg2ch3e3tnt5g" path="res://assets/props/kaykit_tools/hammer.gltf" id="gp_33_vj4b1"]
-[ext_resource type="PackedScene" uid="uid://cn56ywwxchuay" path="res://assets/props/kaykit_tools/chisel.gltf" id="gp_34_jbidn"]
 [ext_resource type="PackedScene" uid="uid://behgiffsqg34b" path="res://assets/props/kaykit_tools/mallet.gltf" id="gp_35_ojova"]
-[ext_resource type="PackedScene" uid="uid://bnn1dd2ohfxgv" path="res://assets/props/kaykit_tools/handdrill.gltf" id="gp_36_nvdik"]
-[ext_resource type="PackedScene" uid="uid://bwjljguxa77a2" path="res://assets/props/kaykit_tools/blueprint.gltf" id="gp_37_kv5bl"]
-[ext_resource type="PackedScene" uid="uid://b3ym2ck44f753" path="res://assets/props/fantasy_megakit/Shelf_Simple.gltf" id="gp_38_52fn6"]
-[ext_resource type="PackedScene" uid="uid://rmn8nq5ewq37" path="res://assets/props/fantasy_megakit/Peg_Rack.gltf" id="gp_39_5x5si"]
 [ext_resource type="PackedScene" uid="uid://cvyh6c5ip3c1b" path="res://assets/props/fantasy_megakit/Crate_Metal.gltf" id="gp_40_juytb"]
 [ext_resource type="PackedScene" uid="uid://cvwnqd8q7tfe3" path="res://assets/props/fantasy_megakit/Chain_Coil.gltf" id="gp_41_d63k8"]
 [ext_resource type="PackedScene" uid="uid://bv4d7m1857jiq" path="res://assets/props/fantasy_megakit/WeaponStand.gltf" id="gp_42_12723"]
-[ext_resource type="PackedScene" uid="uid://b8g8imgot3ktw" path="res://assets/props/kaykit_tools/Bucket_Metal.gltf" id="gp_43_iqo5s"]
 [ext_resource type="PackedScene" uid="uid://b8g8imgot3ktw" path="res://assets/props/kaykit_tools/bucket_metal.gltf" id="gp_44_hotds"]
 [ext_resource type="PackedScene" uid="uid://cgpes6jm2a06m" path="res://assets/props/fantasy_megakit/Barrel.gltf" id="gp_45_wiqsk"]
 [ext_resource type="PackedScene" uid="uid://mcrgor64524f" path="res://assets/props/kaykit_tools/axe.gltf" id="gp_46_e4iqq"]
@@ -390,36 +399,6 @@ size = Vector3(0.6663673, 1.2504478, 1.0035561)
 
 [sub_resource type="BoxShape3D" id="gp_BoxShape3D_j50rg"]
 size = Vector3(0.40657046, 0.35285068, 0.3623832)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_t6a2x"]
-size = Vector3(0.92928684, 1.0733784, 0.8213926)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_g2jfa"]
-size = Vector3(1.1408882, 1.1698833, 0.9017547)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_f5ddb"]
-size = Vector3(1.9361621, 1.7000003, 2.27)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_vldcp"]
-size = Vector3(2.0190969, 0.8946453, 1.024236)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_dxhuk"]
-size = Vector3(1.1838539, 0.30872113, 0.29228598)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_rvc4b"]
-size = Vector3(1.1838539, 0.34789535, 0.25)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_km8j8"]
-size = Vector3(0.86389816, 0.86788654, 0.8659215)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_xn5s3"]
-size = Vector3(1.3861967, 1.1093229, 0.98314106)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_3j066"]
-size = Vector3(0.698031, 0.89795834, 0.69803095)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_2fgnv"]
-size = Vector3(0.25, 0.6481609, 0.38839775)
 
 [sub_resource type="BoxShape3D" id="gp_BoxShape3D_ujqrf"]
 size = Vector3(2.8484929, 0.8134466, 1.0966624)
@@ -925,6 +904,39 @@ shape = SubResource("WorldBoundaryShape3D_ground")
 
 [node name="VillageWalls" parent="MedievalVillageMap" unique_id=1195861966 instance=ExtResource("vw_scn_1")]
 
+[node name="Coal_Forge" parent="MedievalVillageMap/VillageWalls" unique_id=1507254140 instance=ExtResource("95_4boyk")]
+transform = Transform3D(-0.39127916, 0.0055299615, -0.92025536, 0.023103805, 0.9997258, -0.0038158833, 0.9199819, -0.022754477, -0.3912996, 53.421688, -2.4246383, -115.46739)
+
+[node name="Chimney_Hood" parent="MedievalVillageMap/VillageWalls/Coal_Forge" unique_id=1676094565 instance=ExtResource("93_fvxui")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.88, 0)
+
+[node name="ForgeLight" type="OmniLight3D" parent="MedievalVillageMap/VillageWalls/Coal_Forge" unique_id=1309401332]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0.15)
+light_color = Color(1, 0.48, 0.14, 1)
+light_energy = 4.2
+omni_range = 7.0
+
+[node name="Forge_Bellows" parent="MedievalVillageMap/VillageWalls" unique_id=356808966 instance=ExtResource("96_nostk")]
+transform = Transform3D(-0.39127916, 0.0055299615, -0.92025536, 0.023103805, 0.9997258, -0.0038158833, 0.9199819, -0.022754477, -0.3912996, 52.815205, -2.3888273, -114.04142)
+
+[node name="Anvil_And_Stand" parent="MedievalVillageMap/VillageWalls" unique_id=1193735474 instance=ExtResource("92_2qpqv")]
+transform = Transform3D(-0.6161262, 0.00552996, -0.787628, 0.021328937, 0.9997258, -0.009665562, 0.7873585, -0.022754472, -0.61607516, 51.434074, -2.452661, -117.181625)
+
+[node name="Quenching_Trough" parent="MedievalVillageMap/VillageWalls" unique_id=1020130372 instance=ExtResource("99_qjw4a")]
+transform = Transform3D(-0.1397671, 0.0055299615, -0.99016905, 0.023304187, 0.9997258, 0.0022938442, 0.98991024, -0.022754477, -0.13985762, 50.70441, -2.4037614, -115.21053)
+
+[node name="Coal_Bin" parent="MedievalVillageMap/VillageWalls" unique_id=1904177682 instance=ExtResource("94_rom76")]
+transform = Transform3D(-0.79898536, 0.0055299615, -0.6013246, 0.018100534, 0.9997258, -0.014856555, 0.60107756, -0.022754477, -0.7988664, 51.709465, -2.352614, -112.7191)
+
+[node name="Iron_Ingot_Stack" parent="MedievalVillageMap/VillageWalls" unique_id=2048587535 instance=ExtResource("98_7yoa2")]
+transform = Transform3D(-0.39127916, 0.0055299615, -0.92025536, 0.023103805, 0.9997258, -0.0038158833, 0.9199819, -0.022754477, -0.3912996, 53.981064, -2.4692986, -117.29362)
+
+[node name="Water_Barrel" parent="MedievalVillageMap/VillageWalls" unique_id=1755690333 instance=ExtResource("10_ik5ua")]
+transform = Transform3D(-0.39127916, 0.0055299615, -0.92025536, 0.023103805, 0.9997258, -0.0038158833, 0.9199819, -0.022754477, -0.3912996, 49.618237, -2.3687034, -113.93421)
+
+[node name="Ore_Wheelbarrow" parent="MedievalVillageMap/VillageWalls" unique_id=1262685583 instance=ExtResource("11_dwyyi")]
+transform = Transform3D(0.121270195, 0.005529963, -0.99260396, 0.02191642, 0.9997258, 0.008247255, 0.99237734, -0.022754481, 0.121115744, 49.767525, -2.3309948, -112.241196)
+
 [node name="VillageHouses" parent="MedievalVillageMap" unique_id=449801995 instance=ExtResource("7_houses")]
 
 [node name="VillageNature" parent="MedievalVillageMap" unique_id=328602675 instance=ExtResource("8_nature")]
@@ -934,7 +946,6 @@ data_directory = "res://terrain_data"
 material = SubResource("Terrain3DMaterial_o4rp6")
 assets = ExtResource("6_tassets")
 displacement_sharpness = 0.5
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.06118679, -0.055545807, -0.013114929)
 top_level = true
 metadata/_edit_lock_ = true
 
@@ -1428,12 +1439,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.11, 0)
 material_override = SubResource("lm_StandardMaterial3D_3etvb")
 mesh = SubResource("lm_CylinderMesh_i3g3c")
 
-[node name="BlacksmithForgeGlow" type="OmniLight3D" parent="LevelLandmarks" unique_id=1311229112]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 47.11, -0.5801918, -109.61)
-light_color = Color(1, 0.48, 0.18, 1)
-light_energy = 1.6
-omni_range = 12.0
-
 [node name="TavernHearthGlow" type="OmniLight3D" parent="LevelLandmarks" unique_id=1288027766]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.36, 0.23451786, -98.03)
 light_color = Color(1, 0.7, 0.32, 1)
@@ -1769,168 +1774,6 @@ visible = false
 light_color = Color(1, 0.72, 0.3, 1)
 light_energy = 2.6
 omni_range = 12.0
-
-[node name="Anvil_Log" parent="GameplayProps" unique_id=645581367 instance=ExtResource("gp_28_x11ri")]
-transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, 47.11, -2.3801918, -110.81)
-metadata/interact_type = "inspect"
-metadata/label = "Blacksmith Anvil"
-metadata/message = "Karan's heavy iron anvil — still warm from forging tools and blades."
-metadata/npc_role = "forge"
-
-[node name="@StaticBody3D@313" type="StaticBody3D" parent="GameplayProps/Anvil_Log" unique_id=825806306]
-collision_mask = 0
-
-[node name="@CollisionShape3D@312" type="CollisionShape3D" parent="GameplayProps/Anvil_Log/@StaticBody3D@313" unique_id=683523573]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.052725464, 0.5381208, 0.063776165)
-shape = SubResource("gp_BoxShape3D_t6a2x")
-
-[node name="Whetstone" parent="GameplayProps" unique_id=206446025 instance=ExtResource("gp_29_f433x")]
-transform = Transform3D(0.81915206, 0, -0.57357645, 0, 1, 0, 0.57357645, 0, 0.81915206, 48.91, -2.3801918, -111.01)
-metadata/interact_type = "inspect"
-metadata/label = "Grinding Whetstone"
-metadata/message = "Used to sharpen guard swords and farm sickles."
-metadata/npc_role = "forge"
-
-[node name="@StaticBody3D@315" type="StaticBody3D" parent="GameplayProps/Whetstone" unique_id=41534010]
-collision_mask = 0
-
-[node name="@CollisionShape3D@314" type="CollisionShape3D" parent="GameplayProps/Whetstone/@StaticBody3D@315" unique_id=1703303015]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0076949596, 0.5878526, 0.07603833)
-shape = SubResource("gp_BoxShape3D_g2jfa")
-
-[node name="grindstone" parent="GameplayProps" unique_id=878132870 instance=ExtResource("gp_30_nfhgx")]
-transform = Transform3D(0.9396926, 0, -0.34202012, 0, 1, 0, 0.34202012, 0, 0.9396926, 48.510002, -2.3801918, -112.21)
-metadata/interact_type = "inspect"
-metadata/label = "Grinding Wheel"
-metadata/message = "Spinning stone wheel used by Karan and Dev to sharpen swords and farm tools."
-metadata/npc_role = "forge"
-
-[node name="@StaticBody3D@317" type="StaticBody3D" parent="GameplayProps/grindstone" unique_id=2055293459]
-collision_mask = 0
-
-[node name="@CollisionShape3D@316" type="CollisionShape3D" parent="GameplayProps/grindstone/@StaticBody3D@317" unique_id=1000852756]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.26808113, 0.10000014, 0.035000086)
-shape = SubResource("gp_BoxShape3D_f5ddb")
-
-[node name="Workbench_33" parent="GameplayProps" unique_id=327302865 instance=ExtResource("gp_18_xdf42")]
-transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 44.91, -2.3801918, -111.41)
-metadata/npc_role = "forge"
-
-[node name="@StaticBody3D@319" type="StaticBody3D" parent="GameplayProps/Workbench_33" unique_id=1795561319]
-collision_mask = 0
-
-[node name="@CollisionShape3D@318" type="CollisionShape3D" parent="GameplayProps/Workbench_33/@StaticBody3D@319" unique_id=579819639]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1920929e-07, 0.44749725, -0.0026732683)
-shape = SubResource("gp_BoxShape3D_vldcp")
-
-[node name="Sword_Bronze" parent="GameplayProps" unique_id=1671748178 instance=ExtResource("gp_31_qoj6e")]
-transform = Transform3D(0.70710677, 0, 0.70710677, 0, 1, 0, -0.70710677, 0, 0.70710677, 45.010002, -1.4851918, -111.21)
-
-[node name="Axe_Bronze" parent="GameplayProps" unique_id=1020375251 instance=ExtResource("gp_32_erfqp")]
-transform = Transform3D(0.8660254, 0, -0.5, 0, 1, 0, 0.5, 0, 0.8660254, 44.81, -1.4851918, -111.71)
-
-[node name="hammer" parent="GameplayProps" unique_id=2012322911 instance=ExtResource("gp_33_vj4b1")]
-transform = Transform3D(0.90630776, 0, 0.42261827, 0, 1, 0, -0.42261827, 0, 0.90630776, 45.11, -1.4851918, -111.51)
-
-[node name="chisel" parent="GameplayProps" unique_id=315226438 instance=ExtResource("gp_34_jbidn")]
-transform = Transform3D(0.9659258, 0, -0.25881904, 0, 1, 0, 0.25881904, 0, 0.9659258, 44.71, -1.4851918, -111.11)
-
-[node name="mallet" parent="GameplayProps" unique_id=2083849053 instance=ExtResource("gp_35_ojova")]
-transform = Transform3D(0.9848077, 0, 0.17364818, 0, 1, 0, -0.17364818, 0, 0.9848077, 45.010002, -1.4851918, -111.91)
-
-[node name="handdrill" parent="GameplayProps" unique_id=25435751 instance=ExtResource("gp_36_nvdik")]
-transform = Transform3D(0.76604444, 0, -0.6427876, 0, 1, 0, 0.6427876, 0, 0.76604444, 45.21, -1.4851918, -110.91)
-
-[node name="blueprint" parent="GameplayProps" unique_id=1021986677 instance=ExtResource("gp_37_kv5bl")]
-transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, 44.61, -1.4851918, -111.41)
-metadata/interact_type = "inspect"
-metadata/label = "Forge Blueprints"
-metadata/message = "Weapon & armor tempering schematics."
-
-[node name="Shelf_Simple" parent="GameplayProps" unique_id=910867896 instance=ExtResource("gp_38_52fn6")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 43.31, -2.3801918, -112.01)
-
-[node name="@StaticBody3D@321" type="StaticBody3D" parent="GameplayProps/Shelf_Simple" unique_id=39980549]
-collision_mask = 0
-
-[node name="@CollisionShape3D@320" type="CollisionShape3D" parent="GameplayProps/Shelf_Simple/@StaticBody3D@321" unique_id=1551970681]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0005778074, -0.046708703, 0.18967432)
-shape = SubResource("gp_BoxShape3D_dxhuk")
-
-[node name="Peg_Rack" parent="GameplayProps" unique_id=924896843 instance=ExtResource("gp_39_5x5si")]
-transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 43.31, -2.3801918, -110.41)
-
-[node name="@StaticBody3D@323" type="StaticBody3D" parent="GameplayProps/Peg_Rack" unique_id=1483581614]
-collision_mask = 0
-
-[node name="@CollisionShape3D@322" type="CollisionShape3D" parent="GameplayProps/Peg_Rack/@StaticBody3D@323" unique_id=1584594673]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.047822576)
-shape = SubResource("gp_BoxShape3D_rvc4b")
-
-[node name="Crate_Metal" parent="GameplayProps" unique_id=709024377 instance=ExtResource("gp_40_juytb")]
-transform = Transform3D(0.9659258, 0, 0.25881904, 0, 1, 0, -0.25881904, 0, 0.9659258, 50.31, -2.3801918, -112.81)
-metadata/interact_type = "inspect"
-metadata/label = "Iron Ore Crate"
-metadata/message = "Heavy iron-bound crate packed with raw ore ingots."
-
-[node name="@StaticBody3D@325" type="StaticBody3D" parent="GameplayProps/Crate_Metal" unique_id=132184808]
-collision_mask = 0
-
-[node name="@CollisionShape3D@324" type="CollisionShape3D" parent="GameplayProps/Crate_Metal/@StaticBody3D@325" unique_id=552961817]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.43657297, 0)
-shape = SubResource("gp_BoxShape3D_km8j8")
-
-[node name="Chain_Coil" parent="GameplayProps" unique_id=908304112 instance=ExtResource("gp_41_d63k8")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 49.31, -2.3801918, -113.01)
-
-[node name="WeaponStand" parent="GameplayProps" unique_id=212858088 instance=ExtResource("gp_42_12723")]
-transform = Transform3D(-0.34202012, 0, -0.9396926, 0, 1, 0, 0.9396926, 0, -0.34202012, 49.91, -2.3801918, -110.01)
-metadata/interact_type = "inspect"
-metadata/label = "Weapon Rack"
-metadata/message = "Freshly tempered bronze blades and shields for the village guard."
-
-[node name="@StaticBody3D@327" type="StaticBody3D" parent="GameplayProps/WeaponStand" unique_id=654852617]
-collision_mask = 0
-
-[node name="@CollisionShape3D@326" type="CollisionShape3D" parent="GameplayProps/WeaponStand/@StaticBody3D@327" unique_id=1130099553]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5512844, -0.003127575)
-shape = SubResource("gp_BoxShape3D_xn5s3")
-
-[node name="Bucket_Metal" parent="GameplayProps" unique_id=472845337 instance=ExtResource("gp_43_iqo5s")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 48.010002, -2.3801918, -110.01)
-
-[node name="bucket_metal" parent="GameplayProps" unique_id=1944762389 instance=ExtResource("gp_44_hotds")]
-transform = Transform3D(0.9396926, 0, 0.34202012, 0, 1, 0, -0.34202012, 0, 0.9396926, 47.61, -2.3801918, -112.01)
-
-[node name="Barrel" parent="GameplayProps" unique_id=1353025241 instance=ExtResource("gp_45_wiqsk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 44.71, -2.3801918, -109.81)
-
-[node name="@StaticBody3D@329" type="StaticBody3D" parent="GameplayProps/Barrel" unique_id=1213164077]
-collision_mask = 0
-
-[node name="@CollisionShape3D@328" type="CollisionShape3D" parent="GameplayProps/Barrel/@StaticBody3D@329" unique_id=1429374148]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9604645e-08, 0.4524159, 0)
-shape = SubResource("gp_BoxShape3D_3j066")
-
-[node name="axe" parent="GameplayProps" unique_id=1653648001 instance=ExtResource("gp_46_e4iqq")]
-transform = Transform3D(0.76604444, 0, 0.6427876, 0, 1, 0, -0.6427876, 0, 0.76604444, 45.71, -2.3801918, -112.61)
-
-[node name="Torch_Metal_50" parent="GameplayProps" unique_id=386512993 instance=ExtResource("gp_24_vrs70")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50.510002, -2.3801956, -111.81)
-
-[node name="@StaticBody3D@331" type="StaticBody3D" parent="GameplayProps/Torch_Metal_50" unique_id=33791216]
-collision_mask = 0
-
-[node name="@CollisionShape3D@330" type="CollisionShape3D" parent="GameplayProps/Torch_Metal_50/@StaticBody3D@331" unique_id=880776172]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.04643339, 0.19425477)
-shape = SubResource("gp_BoxShape3D_2fgnv")
-
-[node name="@OmniLight3D@332" type="OmniLight3D" parent="GameplayProps/Torch_Metal_50" unique_id=765580208]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-visible = false
-light_color = Color(1, 0.72, 0.3, 1)
-light_energy = 2.6
-omni_range = 13.0
 
 [node name="Table_Large" parent="GameplayProps" unique_id=1859358208 instance=ExtResource("gp_47_d7x1b")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 36.36, -2.3801918, -98.03)
@@ -3342,7 +3185,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25934473, 0.0050132573)
 shape = SubResource("gp_BoxShape3D_g8s1v")
 
 [node name="lantern_196" parent="GameplayProps" unique_id=625987252 instance=ExtResource("gp_79_djnjf")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, -3.786354, 98)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 13.8, -1.6018634, 98)
 
 [node name="@StaticBody3D@541" type="StaticBody3D" parent="GameplayProps/lantern_196" unique_id=632341226]
 collision_mask = 0
@@ -4214,3 +4057,53 @@ collision_mask = 0
 [node name="@CollisionShape3D@691" type="CollisionShape3D" parent="GameplayProps/Barrel_Apples_268/@StaticBody3D@692" unique_id=33187222]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.9604645e-08, 0.4524159, 0)
 shape = SubResource("gp_BoxShape3D_n2lqw")
+
+[node name="Blacksmith_Workbench" parent="." unique_id=1764690974 instance=ExtResource("101_bymbn")]
+transform = Transform3D(0.9383624, 0, -0.34565288, 0, 1, 0, 0.34565288, 0, 0.9383624, 48.447887, -2.382625, -120.08729)
+
+[node name="Forge_Tool_Rack" parent="." unique_id=1154859508 instance=ExtResource("97_oycyi")]
+transform = Transform3D(0.31343937, 0, 0.9496082, 0, 1, 0, -0.9496082, 0, 0.31343937, 42.70632, -2.382625, -120.69879)
+
+[node name="Grindstone_Wheel" parent="." unique_id=795145653 instance=ExtResource("103_crmuf")]
+transform = Transform3D(0.8931098, 0, 0.44983947, 0, 1, 0, -0.44983947, 0, 0.8931098, 42.618793, -2.382625, -118.20032)
+
+[node name="Post_Vise_Stand" parent="." unique_id=1224560640 instance=ExtResource("104_4ymsk")]
+transform = Transform3D(0.99837524, 0, -0.056982562, 0, 1, 0, 0.056982562, 0, 0.99837524, 45.48837, -2.382625, -119.32534)
+
+[node name="Apprentice_Anvil" parent="." unique_id=567652832 instance=ExtResource("105_e1v2u")]
+transform = Transform3D(0.66566485, 0, -0.7462505, 0, 1, 0, 0.7462505, 0, 0.66566485, 46.264328, -2.382625, -119.90626)
+
+[node name="Order_Counter" parent="Apprentice_Anvil" unique_id=1962938438 instance=ExtResource("106_a1ivc")]
+transform = Transform3D(-0.27112406, 0, 0.96254444, 0, 1, 0, -0.96254444, 0, -0.27112406, -0.08010483, -4.7683716e-07, 6.0243835)
+
+[node name="Weapon_Display_Rack" parent="Apprentice_Anvil" unique_id=141136086 instance=ExtResource("107_eb8hq")]
+transform = Transform3D(-0.5110105, 0, 0.8595745, 0, 1, 0, -0.8595745, 0, -0.5110105, 0.8511162, -4.7683716e-07, 9.038483)
+
+[node name="Finished_Order_Crate" parent="Apprentice_Anvil" unique_id=85874026 instance=ExtResource("108_cwqd2")]
+transform = Transform3D(-0.909842, 0, -0.41495535, 0, 1, 0, 0.41495535, 0, -0.909842, 2.7816124, -4.7683716e-07, 9.979988)
+
+[node name="Forge_Bench" parent="Apprentice_Anvil" unique_id=1303360409 instance=ExtResource("109_7ldex")]
+transform = Transform3D(-0.90603125, 0, -0.42321083, 0, 1, 0, 0.42321083, 0, -0.90603125, 3.6119957, -4.7683716e-07, 2.7486877)
+
+[node name="Forge_Lantern_Post_Left" parent="Apprentice_Anvil/Forge_Bench" unique_id=452647292 instance=ExtResource("110_7ay6k")]
+transform = Transform3D(0.9773513, 0, 0.2116233, 0, 1, 0, -0.2116233, 0, 0.9773513, -5.337063, 0, -8.791428)
+
+[node name="LanternLightL" type="OmniLight3D" parent="Apprentice_Anvil/Forge_Bench/Forge_Lantern_Post_Left" unique_id=805071714]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 2, 0)
+light_color = Color(1, 0.62, 0.24, 1)
+light_energy = 2.6
+omni_range = 7.0
+
+[node name="Forge_Lantern_Post_Left2" parent="Apprentice_Anvil/Forge_Bench" unique_id=1493693864 instance=ExtResource("110_7ay6k")]
+transform = Transform3D(-0.9946789, 0, -0.103023976, 0, 1, 0, 0.103023976, 0, -0.9946789, 4.527176, 4.7683716e-07, -9.03878)
+
+[node name="LanternLightL" type="OmniLight3D" parent="Apprentice_Anvil/Forge_Bench/Forge_Lantern_Post_Left2" unique_id=150499038]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.62, 2, 0)
+light_color = Color(1, 0.62, 0.24, 1)
+light_energy = 2.6
+omni_range = 7.0
+
+[node name="Scrap_Iron_Barrel" parent="." unique_id=129422581 instance=ExtResource("111_dtn1s")]
+transform = Transform3D(0.9496082, 0, -0.31343937, 0, 1, 0, 0.31343937, 0, 0.9496082, 42.268436, -2.382625, -119.053116)
+
+[node name="TownSquarePresets" parent="." instance=ExtResource("ts_presets_cont")]

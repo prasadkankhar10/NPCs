@@ -1,0 +1,225 @@
+[gd_scene load_steps=18 format=3]
+
+[ext_resource type="Script" path="res://scripts/town_square_interactable.gd" id="script_int"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/town_square/TS2_Market_Archway.glb" id="m_1"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/town_square/TS2_Town_Well.glb" id="m_2"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/town_square/TS2_Plaza_Bench.glb" id="m_3"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/town_square/TS2_Stall_Food.glb" id="m_4"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/town_square/TS2_Stall_Goods.glb" id="m_5"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/town_square/TS2_Fruit_Stand.glb" id="m_6"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/town_square/TS2_Crate_Display.glb" id="m_7"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/town_square/TS2_Grain_Sacks.glb" id="m_8"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/town_square/TS2_Scale_Post.glb" id="m_9"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/town_square/TS2_Notice_Board.glb" id="m_10"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/town_square/TS2_Signpost.glb" id="m_11"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/town_square/TS2_Flower_Cart.glb" id="m_12"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/town_square/TS2_Planter_Box.glb" id="m_13"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/town_square/TS2_Banner_Post.glb" id="m_14"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/town_square/TS2_Lantern_Post.glb" id="m_15"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/town_square/TS2_Flagstone_Pad.glb" id="m_16"]
+
+[node name="Preset_1_Market_Circle" type="Node3D"]
+
+[node name="TS2_Market_Archway_1" parent="." instance=ExtResource("m_1")]
+transform = Transform3D(1.000000, 0, 0.000000, 0, 1, 0, -0.000000, 0, 1.000000, 0.000, 0.000, 9.200)
+script = ExtResource("script_int")
+interact_type = "light_toggle"
+display_name = "Market Archway"
+description = "Lit timber archway welcoming visitors to the square."
+npc_role = "light"
+has_light = true
+light_offset = Vector3(0, 2.3, 0)
+collision_size = Vector3(3.5, 3.4, 0.55)
+collision_offset = Vector3(0, 1.7, 0)
+
+[node name="TS2_Town_Well_2" parent="." instance=ExtResource("m_2")]
+transform = Transform3D(1.000000, 0, 0.000000, 0, 1, 0, -0.000000, 0, 1.000000, -2.800, 0.000, 3.600)
+script = ExtResource("script_int")
+interact_type = "water"
+display_name = "Village Well"
+description = "Cool stone well fed by the underground spring."
+npc_role = "water"
+collision_size = Vector3(1.9, 2.8, 1.9)
+collision_offset = Vector3(0, 1.4, 0)
+
+[node name="TS2_Plaza_Bench_3" parent="." instance=ExtResource("m_3")]
+transform = Transform3D(0.000000, 0, -1.000000, 0, 1, 0, 1.000000, 0, 0.000000, -6.200, 0.000, 3.600)
+script = ExtResource("script_int")
+interact_type = "sit"
+display_name = "Plaza Bench"
+description = "Shaded timber bench where villagers rest and chat."
+npc_role = "sit"
+collision_size = Vector3(1.7, 0.95, 0.6)
+collision_offset = Vector3(0, 0.48, 0)
+
+[node name="TS2_Plaza_Bench_4" parent="." instance=ExtResource("m_3")]
+transform = Transform3D(0.000000, 0, 1.000000, 0, 1, 0, -1.000000, 0, 0.000000, 0.800, 0.000, 3.600)
+script = ExtResource("script_int")
+interact_type = "sit"
+display_name = "Plaza Bench"
+description = "Shaded timber bench where villagers rest and chat."
+npc_role = "sit"
+collision_size = Vector3(1.7, 0.95, 0.6)
+collision_offset = Vector3(0, 0.48, 0)
+
+[node name="TS2_Stall_Food_5" parent="." instance=ExtResource("m_4")]
+transform = Transform3D(0.573576, 0, 0.819152, 0, 1, 0, -0.819152, 0, 0.573576, -7.400, 0.000, -2.600)
+script = ExtResource("script_int")
+interact_type = "market"
+display_name = "Food Market Stall"
+description = "Fresh apples, warm bread, and daily produce."
+npc_role = "market"
+collision_size = Vector3(2.2, 2.2, 1.1)
+collision_offset = Vector3(0, 1.1, 0)
+
+[node name="TS2_Stall_Goods_6" parent="." instance=ExtResource("m_5")]
+transform = Transform3D(0.819152, 0, 0.573576, 0, 1, 0, -0.573576, 0, 0.819152, -6.800, 0.000, -6.200)
+script = ExtResource("script_int")
+interact_type = "market"
+display_name = "Goods Market Stall"
+description = "Cloth bolts, clay amphoras, and household wares."
+npc_role = "market"
+collision_size = Vector3(2.2, 2.2, 1.1)
+collision_offset = Vector3(0, 1.1, 0)
+
+[node name="TS2_Fruit_Stand_7" parent="." instance=ExtResource("m_6")]
+transform = Transform3D(0.819152, 0, -0.573576, 0, 1, 0, 0.573576, 0, 0.819152, 6.200, 0.000, -5.800)
+script = ExtResource("script_int")
+interact_type = "market"
+display_name = "Fruit Stand"
+description = "Compact canopy stand loaded with village harvests."
+npc_role = "market"
+collision_size = Vector3(1.6, 2.1, 0.9)
+collision_offset = Vector3(0, 1.05, 0)
+
+[node name="TS2_Crate_Display_8" parent="." instance=ExtResource("m_7")]
+transform = Transform3D(0.422618, 0, -0.906308, 0, 1, 0, 0.906308, 0, 0.422618, 7.800, 0.000, -3.200)
+script = ExtResource("script_int")
+interact_type = "market"
+display_name = "Produce Display"
+description = "Angled merchant crates stocked by local farmers."
+npc_role = "market"
+collision_size = Vector3(1.2, 1.0, 0.7)
+collision_offset = Vector3(0, 0.5, 0)
+
+[node name="TS2_Grain_Sacks_9" parent="." instance=ExtResource("m_8")]
+transform = Transform3D(0.939693, 0, 0.342020, 0, 1, 0, -0.342020, 0, 0.939693, -8.600, 0.000, 0.200)
+script = ExtResource("script_int")
+interact_type = "inspect"
+display_name = "Grain Sacks"
+description = "Tied burlap sacks awaiting delivery or sale."
+npc_role = "market"
+collision_size = Vector3(0.95, 0.75, 0.65)
+collision_offset = Vector3(0, 0.38, 0)
+
+[node name="TS2_Scale_Post_10" parent="." instance=ExtResource("m_9")]
+transform = Transform3D(0.707107, 0, 0.707107, 0, 1, 0, -0.707107, 0, 0.707107, -5.200, 0.000, -4.800)
+script = ExtResource("script_int")
+interact_type = "market"
+display_name = "Public Weighing Scale"
+description = "Merchant post for weighing grain and iron fairly."
+npc_role = "market"
+collision_size = Vector3(1.3, 2.25, 0.5)
+collision_offset = Vector3(0, 1.12, 0)
+
+[node name="TS2_Notice_Board_11" parent="." instance=ExtResource("m_10")]
+transform = Transform3D(0.939693, 0, 0.342020, 0, 1, 0, -0.342020, 0, 0.939693, -4.800, 0.000, 7.600)
+script = ExtResource("script_int")
+interact_type = "notice"
+display_name = "Notice Board"
+description = "Village bounties, market hours, and guard announcements."
+npc_role = "notice"
+collision_size = Vector3(1.7, 2.2, 0.5)
+collision_offset = Vector3(0, 1.1, 0)
+
+[node name="TS2_Signpost_12" parent="." instance=ExtResource("m_11")]
+transform = Transform3D(0.965926, 0, -0.258819, 0, 1, 0, 0.258819, 0, 0.965926, 4.400, 0.000, 7.800)
+script = ExtResource("script_int")
+interact_type = "inspect"
+display_name = "Town Signpost"
+description = "Points toward Forge, Tavern, Clinic, and Farms."
+collision_size = Vector3(0.5, 2.6, 0.5)
+collision_offset = Vector3(0, 1.3, 0)
+
+[node name="TS2_Flower_Cart_13" parent="." instance=ExtResource("m_12")]
+transform = Transform3D(0.819152, 0, -0.573576, 0, 1, 0, 0.573576, 0, 0.819152, 5.600, 0.000, 3.000)
+script = ExtResource("script_int")
+interact_type = "inspect"
+display_name = "Flower Cart"
+description = "Wooden barrow brimming with bright village blooms."
+collision_size = Vector3(1.3, 1.1, 0.85)
+collision_offset = Vector3(0, 0.55, 0)
+
+[node name="TS2_Planter_Box_14" parent="." instance=ExtResource("m_13")]
+transform = Transform3D(1.000000, 0, 0.000000, 0, 1, 0, -0.000000, 0, 1.000000, -3.400, 0.000, 9.000)
+script = ExtResource("script_int")
+interact_type = "inspect"
+display_name = "Flower Planter"
+description = "Stone trough filled with greenery and blossoms."
+collision_size = Vector3(1.45, 0.85, 0.68)
+collision_offset = Vector3(0, 0.42, 0)
+
+[node name="TS2_Planter_Box_15" parent="." instance=ExtResource("m_13")]
+transform = Transform3D(1.000000, 0, 0.000000, 0, 1, 0, -0.000000, 0, 1.000000, 3.400, 0.000, 9.000)
+script = ExtResource("script_int")
+interact_type = "inspect"
+display_name = "Flower Planter"
+description = "Stone trough filled with greenery and blossoms."
+collision_size = Vector3(1.45, 0.85, 0.68)
+collision_offset = Vector3(0, 0.42, 0)
+
+[node name="TS2_Banner_Post_16" parent="." instance=ExtResource("m_14")]
+transform = Transform3D(1.000000, 0, 0.000000, 0, 1, 0, -0.000000, 0, 1.000000, -5.800, 0.000, 9.200)
+script = ExtResource("script_int")
+interact_type = "inspect"
+display_name = "Village Banner"
+description = "Crimson and gold banner of the walled town."
+collision_size = Vector3(0.4, 3.6, 0.4)
+collision_offset = Vector3(0, 1.8, 0)
+
+[node name="TS2_Banner_Post_17" parent="." instance=ExtResource("m_14")]
+transform = Transform3D(1.000000, 0, 0.000000, 0, 1, 0, -0.000000, 0, 1.000000, 5.800, 0.000, 9.200)
+script = ExtResource("script_int")
+interact_type = "inspect"
+display_name = "Village Banner"
+description = "Crimson and gold banner of the walled town."
+collision_size = Vector3(0.4, 3.6, 0.4)
+collision_offset = Vector3(0, 1.8, 0)
+
+[node name="TS2_Lantern_Post_18" parent="." instance=ExtResource("m_15")]
+transform = Transform3D(1.000000, 0, 0.000000, 0, 1, 0, -0.000000, 0, 1.000000, -8.400, 0.000, 4.400)
+script = ExtResource("script_int")
+interact_type = "light_toggle"
+display_name = "Street Lantern"
+description = "Toggle the warm iron street lantern on or off."
+npc_role = "light"
+has_light = true
+light_offset = Vector3(0.66, 2.7, 0)
+collision_size = Vector3(0.4, 3.2, 0.4)
+collision_offset = Vector3(0, 1.6, 0)
+
+[node name="TS2_Lantern_Post_19" parent="." instance=ExtResource("m_15")]
+transform = Transform3D(-1.000000, 0, 0.000000, 0, 1, 0, -0.000000, 0, -1.000000, 8.000, 0.000, 4.400)
+script = ExtResource("script_int")
+interact_type = "light_toggle"
+display_name = "Street Lantern"
+description = "Toggle the warm iron street lantern on or off."
+npc_role = "light"
+has_light = true
+light_offset = Vector3(0.66, 2.7, 0)
+collision_size = Vector3(0.4, 3.2, 0.4)
+collision_offset = Vector3(0, 1.6, 0)
+
+[node name="TS2_Flagstone_Pad_20" parent="." instance=ExtResource("m_16")]
+transform = Transform3D(1.000000, 0, 0.000000, 0, 1, 0, -0.000000, 0, 1.000000, 0.000, 0.000, 7.200)
+script = ExtResource("script_int")
+interact_type = "none"
+display_name = "Flagstone Tile"
+add_collision = false
+
+[node name="TS2_Flagstone_Pad_21" parent="." instance=ExtResource("m_16")]
+transform = Transform3D(0.906308, 0, 0.422618, 0, 1, 0, -0.422618, 0, 0.906308, -1.400, 0.000, 5.400)
+script = ExtResource("script_int")
+interact_type = "none"
+display_name = "Flagstone Tile"
+add_collision = false
