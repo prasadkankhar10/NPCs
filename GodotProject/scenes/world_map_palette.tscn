@@ -1,0 +1,233 @@
+[gd_scene load_steps=21 format=3]
+
+[ext_resource type="Script" path="res://scripts/world_map_ground_snap.gd" id="snap_sc"]
+[ext_resource type="Script" path="res://scripts/town_square_interactable.gd" id="int_sc"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/world_map/FM_Scarecrow.glb" id="m_1"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/world_map/FM_Hay_Bale_Stack.glb" id="m_2"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/world_map/FM_Split_Rail_Fence.glb" id="m_3"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/world_map/FM_Water_Bucket_Stand.glb" id="m_4"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/world_map/FM_Compost_Bin.glb" id="m_5"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/world_map/ST_Chopping_Stump.glb" id="m_6"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/world_map/ST_Stacked_Firewood.glb" id="m_7"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/world_map/ST_Hanging_Laundry_Line.glb" id="m_8"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/world_map/ST_Street_Bench.glb" id="m_9"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/world_map/ST_Herb_Garden_Bed.glb" id="m_10"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/world_map/FR_Campfire_Ring.glb" id="m_11"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/world_map/FR_Fallen_Log.glb" id="m_12"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/world_map/FR_Berry_Bush.glb" id="m_13"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/world_map/FR_Boulder_Cluster.glb" id="m_14"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/world_map/FR_Mossy_Shrine.glb" id="m_15"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/world_map/RD_Roadside_Lantern.glb" id="m_16"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/world_map/RD_Roadside_Cart.glb" id="m_17"]
+[ext_resource type="PackedScene" path="res://assets/props/custom/world_map/RD_Stone_Milestone.glb" id="m_18"]
+
+[node name="WorldMapPalette" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8.0, -52.0)
+script = ExtResource("snap_sc")
+snap_on_ready = false
+
+[node name="PaletteHeader" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.6, -4.0)
+billboard = 1
+text = "WORLD MAP PROP PALETTE (Select & Ctrl+D to copy anywhere! Delete this node when done.)"
+font_size = 48
+outline_size = 12
+modulate = Color(1, 0.9, 0.35, 1)
+
+[node name="Label_Farm" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 2.2, -3.5)
+billboard = 1
+text = "FARM FIELDS"
+font_size = 38
+outline_size = 10
+
+[node name="FM_Scarecrow" parent="." instance=ExtResource("m_1")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 0, -3.5)
+script = ExtResource("int_sc")
+interact_type = "inspect"
+display_name = "Field Scarecrow"
+description = "Watches over the crops to keep crows away."
+collision_size = Vector3(0.6, 2.1, 0.6)
+collision_offset = Vector3(0, 1.05, 0)
+
+[node name="FM_Hay_Bale_Stack" parent="." instance=ExtResource("m_2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, -3.5)
+script = ExtResource("int_sc")
+interact_type = "inspect"
+display_name = "Hay Bale Stack"
+description = "Dry golden hay bundled for farm storage."
+collision_size = Vector3(1.4, 0.85, 1.0)
+collision_offset = Vector3(0, 0.42, 0)
+
+[node name="FM_Split_Rail_Fence" parent="." instance=ExtResource("m_3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0, -3.5)
+script = ExtResource("int_sc")
+interact_type = "inspect"
+display_name = "Split-Rail Fence"
+description = "Rustic timber railing marking field borders."
+collision_size = Vector3(2.4, 1.05, 0.25)
+collision_offset = Vector3(0, 0.52, 0)
+
+[node name="FM_Water_Bucket_Stand" parent="." instance=ExtResource("m_4")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, -3.5)
+script = ExtResource("int_sc")
+interact_type = "water"
+display_name = "Water Bucket Stand"
+description = "Fresh buckets of water for field hands and chores."
+npc_role = "water"
+collision_size = Vector3(1.15, 0.95, 0.55)
+collision_offset = Vector3(0, 0.48, 0)
+
+[node name="FM_Compost_Bin" parent="." instance=ExtResource("m_5")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, 0, -3.5)
+script = ExtResource("int_sc")
+interact_type = "inspect"
+display_name = "Compost Bin"
+description = "Rich soil, straw, and kitchen scraps for fertilizer."
+collision_size = Vector3(1.35, 0.9, 1.0)
+collision_offset = Vector3(0, 0.45, 0)
+
+[node name="Label_Streets" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 2.2, 0.0)
+billboard = 1
+text = "STREETS & YARDS"
+font_size = 38
+outline_size = 10
+
+[node name="ST_Chopping_Stump" parent="." instance=ExtResource("m_6")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 0, 0.0)
+script = ExtResource("int_sc")
+interact_type = "inspect"
+display_name = "Chopping Stump"
+description = "Oak block with a wood-axe driven into the grain."
+npc_role = "chop"
+collision_size = Vector3(0.85, 0.9, 0.85)
+collision_offset = Vector3(0, 0.45, 0)
+
+[node name="ST_Stacked_Firewood" parent="." instance=ExtResource("m_7")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 0.0)
+script = ExtResource("int_sc")
+interact_type = "inspect"
+display_name = "Firewood Rack"
+description = "Covered rack of seasoned split oak firewood."
+collision_size = Vector3(1.75, 1.3, 0.65)
+collision_offset = Vector3(0, 0.65, 0)
+
+[node name="ST_Hanging_Laundry_Line" parent="." instance=ExtResource("m_8")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0, 0.0)
+script = ExtResource("int_sc")
+interact_type = "inspect"
+display_name = "Laundry Line"
+description = "Freshly washed village tunics drying in the sun."
+collision_size = Vector3(2.8, 2.1, 0.35)
+collision_offset = Vector3(0, 1.05, 0)
+
+[node name="ST_Street_Bench" parent="." instance=ExtResource("m_9")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 0.0)
+script = ExtResource("int_sc")
+interact_type = "sit"
+display_name = "Roadside Bench"
+description = "Simple wooden bench for pausing along the street."
+npc_role = "sit"
+collision_size = Vector3(1.6, 0.55, 0.45)
+collision_offset = Vector3(0, 0.28, 0)
+
+[node name="ST_Herb_Garden_Bed" parent="." instance=ExtResource("m_10")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, 0, 0.0)
+script = ExtResource("int_sc")
+interact_type = "inspect"
+display_name = "Herb Garden Bed"
+description = "Raised timber bed growing medicinal and kitchen herbs."
+npc_role = "clinic"
+collision_size = Vector3(1.7, 0.55, 1.0)
+collision_offset = Vector3(0, 0.28, 0)
+
+[node name="Label_Forest" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.5, 2.2, 3.5)
+billboard = 1
+text = "FOREST & ROADS"
+font_size = 38
+outline_size = 10
+
+[node name="FR_Campfire_Ring" parent="." instance=ExtResource("m_11")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 0, 3.5)
+script = ExtResource("int_sc")
+interact_type = "light_toggle"
+display_name = "Forest Campfire"
+description = "Stone-ringed campfire with simmering iron kettle."
+npc_role = "fire"
+has_light = true
+light_offset = Vector3(0, 0.65, 0)
+collision_size = Vector3(1.35, 1.3, 1.35)
+collision_offset = Vector3(0, 0.65, 0)
+
+[node name="FR_Fallen_Log" parent="." instance=ExtResource("m_12")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 3.5)
+script = ExtResource("int_sc")
+interact_type = "sit"
+display_name = "Mossy Fallen Log"
+description = "Hollow weathered trunk dusted with moss and mushrooms."
+npc_role = "sit"
+collision_size = Vector3(2.5, 0.55, 0.7)
+collision_offset = Vector3(0, 0.28, 0)
+
+[node name="FR_Berry_Bush" parent="." instance=ExtResource("m_13")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0, 3.5)
+script = ExtResource("int_sc")
+interact_type = "inspect"
+display_name = "Wild Berry Bush"
+description = "Ripe crimson berries growing along the forest edge."
+collision_size = Vector3(1.0, 0.85, 1.0)
+collision_offset = Vector3(0, 0.42, 0)
+
+[node name="FR_Boulder_Cluster" parent="." instance=ExtResource("m_14")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 3.5)
+script = ExtResource("int_sc")
+interact_type = "inspect"
+display_name = "Forest Boulders"
+description = "Moss-capped granite boulders edging the woodland."
+collision_size = Vector3(1.8, 0.95, 1.4)
+collision_offset = Vector3(0, 0.48, 0)
+
+[node name="FR_Mossy_Shrine" parent="." instance=ExtResource("m_15")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.0, 0, 3.5)
+script = ExtResource("int_sc")
+interact_type = "light_toggle"
+display_name = "Mossy Wayside Shrine"
+description = "Old stone shrine glowing with three lit offering candles."
+npc_role = "pray"
+has_light = true
+light_offset = Vector3(0, 1.35, 0)
+collision_size = Vector3(1.1, 2.2, 0.95)
+collision_offset = Vector3(0, 1.1, 0)
+
+[node name="RD_Roadside_Lantern" parent="." instance=ExtResource("m_16")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.5, 0, 7.0)
+script = ExtResource("int_sc")
+interact_type = "light_toggle"
+display_name = "Roadside Lantern"
+description = "Toggle the warm iron lantern lighting this path."
+npc_role = "light"
+has_light = true
+light_offset = Vector3(0.4, 1.32, 0)
+collision_size = Vector3(0.35, 1.8, 0.35)
+collision_offset = Vector3(0, 0.9, 0)
+
+[node name="RD_Roadside_Cart" parent="." instance=ExtResource("m_17")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0, 0, 7.0)
+script = ExtResource("int_sc")
+interact_type = "market"
+display_name = "Roadside Handcart"
+description = "Parked merchant handcart carrying barrel and grain."
+npc_role = "market"
+collision_size = Vector3(2.0, 1.0, 1.05)
+collision_offset = Vector3(0, 0.5, 0)
+
+[node name="RD_Stone_Milestone" parent="." instance=ExtResource("m_18")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.5, 0, 7.0)
+script = ExtResource("int_sc")
+interact_type = "inspect"
+display_name = "Stone Milestone"
+description = "Carved marker pointing along the village roads."
+collision_size = Vector3(0.55, 0.95, 0.35)
+collision_offset = Vector3(0, 0.48, 0)

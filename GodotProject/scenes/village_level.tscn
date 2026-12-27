@@ -96,6 +96,7 @@
 [ext_resource type="PackedScene" uid="uid://beeveo28p3uls" path="res://assets/props/fantasy_megakit/Bookcase_2.gltf" id="gp_93_b134b"]
 [ext_resource type="Script" uid="uid://e6jxyx2u3xae" path="res://scripts/editor_tools/level_design_toolkit.gd" id="ldt_scr_1"]
 [ext_resource type="PackedScene" path="res://scenes/town_square_presets_container.tscn" id="ts_presets_cont"]
+[ext_resource type="PackedScene" path="res://scenes/world_map_palette.tscn" id="wm_palette"]
 [ext_resource type="PackedScene" path="res://scenes/village_layers/VillageWalls.scn" id="vw_scn_1"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
@@ -3644,3 +3645,5 @@ transform = Transform3D(0.9496082, 0, -0.31343937, 0, 1, 0, 0.31343937, 0, 0.949
 [node name="TownSquarePresets" parent="." unique_id=1756218803 instance=ExtResource("ts_presets_cont")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.080797, -2.345, -70.406044)
 active_preset = 4
+
+[node name="WorldMapPalette" parent="." instance=ExtResource("wm_palette")]
