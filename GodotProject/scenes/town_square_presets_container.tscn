@@ -1,23 +1,8 @@
-[gd_scene load_steps=6 format=3]
+[gd_scene load_steps=2 format=3]
 
-[ext_resource type="Script" path="res://scripts/town_square_preset_switcher.gd" id="sw"]
-[ext_resource type="PackedScene" path="res://scenes/town_square_preset_1.tscn" id="p1"]
-[ext_resource type="PackedScene" path="res://scenes/town_square_preset_2.tscn" id="p2"]
-[ext_resource type="PackedScene" path="res://scenes/town_square_preset_3.tscn" id="p3"]
 [ext_resource type="PackedScene" path="res://scenes/town_square_preset_4.tscn" id="p4"]
 
 [node name="TownSquarePresets" type="Node3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.66, -2.345, -69.03)
-script = ExtResource("sw")
-active_preset = 4
-
-[node name="Preset_1_Market_Circle" parent="." instance=ExtResource("p1")]
-visible = false
-
-[node name="Preset_2_Fountain_Plaza" parent="." instance=ExtResource("p2")]
-visible = false
-
-[node name="Preset_3_Trade_Alley" parent="." instance=ExtResource("p3")]
-visible = false
 
 [node name="Preset_4_Evening_Square" parent="." instance=ExtResource("p4")]
