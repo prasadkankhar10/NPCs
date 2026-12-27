@@ -7,7 +7,6 @@
 [ext_resource type="Terrain3DAssets" uid="uid://f6bsciykimjf" path="res://terrain_data/terrain_assets.tres" id="6_tassets"]
 [ext_resource type="PackedScene" path="res://scenes/village_layers/VillageHouses.tscn" id="7_houses"]
 [ext_resource type="PackedScene" path="res://scenes/village_layers/VillageNature.tscn" id="8_nature"]
-[ext_resource type="PackedScene" path="res://scenes/town_square_presets_container.tscn" id="ts_presets_cont"]
 [ext_resource type="PackedScene" uid="uid://d3e5d4spvr1ty" path="res://assets/props/custom/blacksmith_forge/Water_Barrel.glb" id="10_ik5ua"]
 [ext_resource type="Script" uid="uid://bpnoauaju3a0p" path="res://scripts/temp_coord_probe.gd" id="10_probe"]
 [ext_resource type="PackedScene" uid="uid://b8kwp88eeb7ll" path="res://assets/props/custom/blacksmith_forge/Ore_Wheelbarrow.glb" id="11_dwyyi"]
@@ -30,31 +29,16 @@
 [ext_resource type="PackedScene" uid="uid://dgfnwxso5cat2" path="res://assets/props/custom/blacksmith_forge/Forge_Lantern_Post.glb" id="110_7ay6k"]
 [ext_resource type="PackedScene" uid="uid://dq0hs0fj5c0v8" path="res://assets/props/custom/blacksmith_forge/Scrap_Iron_Barrel.glb" id="111_dtn1s"]
 [ext_resource type="Script" uid="uid://diqvs3vb7oduw" path="res://scripts/village_props_manager.gd" id="gp_1_7cm0y"]
-[ext_resource type="PackedScene" uid="uid://buw8jlxupokdb" path="res://assets/props/fantasy_megakit/Stall_Empty.gltf" id="gp_2_nnfo0"]
-[ext_resource type="PackedScene" uid="uid://d27u2wrgq5fkk" path="res://assets/props/fantasy_megakit/Pouch_Large.gltf" id="gp_3_7able"]
-[ext_resource type="PackedScene" uid="uid://1dy7j5rdmlyn" path="res://assets/props/fantasy_megakit/Coin_Pile.gltf" id="gp_4_doyi8"]
-[ext_resource type="PackedScene" uid="uid://c483lv2jujarc" path="res://assets/props/medieval_village/MarketStand_2.glb" id="gp_5_rpo3d"]
-[ext_resource type="PackedScene" uid="uid://comfe4qggpsp0" path="res://assets/props/fantasy_megakit/Stall_Cart_Empty.gltf" id="gp_6_fe4f6"]
 [ext_resource type="PackedScene" uid="uid://dm55sbqe1msdk" path="res://assets/props/fantasy_megakit/Barrel_Apples.gltf" id="gp_7_fbmgv"]
 [ext_resource type="PackedScene" uid="uid://bnpefcfs6pb1" path="res://assets/props/fantasy_megakit/FarmCrate_Carrot.gltf" id="gp_8_4x7ay"]
 [ext_resource type="PackedScene" uid="uid://d3cx206fwb4vv" path="res://assets/props/fantasy_megakit/Crate_Wooden.gltf" id="gp_9_rf0mn"]
 [ext_resource type="PackedScene" uid="uid://bpl3ll3em6tii" path="res://assets/props/kaykit_dungeon/crates_stacked.gltf" id="gp_10_yb6il"]
 [ext_resource type="PackedScene" uid="uid://d3rnndb0ueeet" path="res://assets/props/fantasy_megakit/Bag.gltf" id="gp_11_i5d5r"]
-[ext_resource type="PackedScene" uid="uid://bm1lvkdhve0iv" path="res://assets/props/fantasy_megakit/Vase_2.gltf" id="gp_12_y556r"]
 [ext_resource type="PackedScene" uid="uid://cscoke4nyf445" path="res://assets/props/fantasy_megakit/Vase_4.gltf" id="gp_13_bfu5p"]
 [ext_resource type="PackedScene" uid="uid://5d5wrqkkwaqu" path="res://assets/props/fantasy_megakit/Bench.gltf" id="gp_14_yqc4g"]
-[ext_resource type="PackedScene" uid="uid://dnxqapa3dxnul" path="res://assets/props/fantasy_megakit/BookStand.gltf" id="gp_15_paos7"]
-[ext_resource type="PackedScene" uid="uid://bqd5f33ok0rrt" path="res://assets/props/fantasy_megakit/Book_7.gltf" id="gp_16_0yyk3"]
-[ext_resource type="PackedScene" uid="uid://d253kpxu3b8po" path="res://assets/props/medieval_village/Bell.glb" id="gp_17_dxxq0"]
-[ext_resource type="PackedScene" uid="uid://dp16cnw0dc7ia" path="res://assets/props/fantasy_megakit/Workbench.gltf" id="gp_18_xdf42"]
-[ext_resource type="PackedScene" uid="uid://cyc348n3nkg5f" path="res://assets/props/kaykit_tools/map.gltf" id="gp_19_1dnhw"]
-[ext_resource type="PackedScene" uid="uid://cbjjygtm56ood" path="res://assets/props/kaykit_tools/compass_base.gltf" id="gp_20_m4yvx"]
-[ext_resource type="PackedScene" uid="uid://b1xyq8uqu2hhg" path="res://assets/props/kaykit_tools/magnifying_glass.gltf" id="gp_21_qvrns"]
-[ext_resource type="PackedScene" uid="uid://2xjnj8fkjw4b" path="res://assets/props/fantasy_megakit/Banner_1.gltf" id="gp_22_0ewar"]
 [ext_resource type="PackedScene" uid="uid://d3hmo0ny88lb3" path="res://assets/props/fantasy_megakit/Banner_2_Cloth.gltf" id="gp_23_x113a"]
 [ext_resource type="PackedScene" uid="uid://dmabrwrtq1pm5" path="res://assets/props/fantasy_megakit/Torch_Metal.gltf" id="gp_24_vrs70"]
 [ext_resource type="PackedScene" uid="uid://b4cooncu3wdmh" path="res://assets/props/fantasy_megakit/CandleStick_Triple.gltf" id="gp_25_w6rf8"]
-[ext_resource type="PackedScene" uid="uid://b8bv3dm0h25ay" path="res://assets/props/medieval_village/Well.glb" id="gp_26_nsadw"]
 [ext_resource type="PackedScene" uid="uid://ckhc0yss8yexu" path="res://assets/props/medieval_village/Bonfire_Lit.glb" id="gp_27_wxa2b"]
 [ext_resource type="PackedScene" uid="uid://behgiffsqg34b" path="res://assets/props/kaykit_tools/mallet.gltf" id="gp_35_ojova"]
 [ext_resource type="PackedScene" uid="uid://cvyh6c5ip3c1b" path="res://assets/props/fantasy_megakit/Crate_Metal.gltf" id="gp_40_juytb"]
@@ -111,6 +95,8 @@
 [ext_resource type="PackedScene" uid="uid://shic6yiyq1yf" path="res://assets/props/kaykit_dungeon/chest_gold.gltf" id="gp_92_5k0m3"]
 [ext_resource type="PackedScene" uid="uid://beeveo28p3uls" path="res://assets/props/fantasy_megakit/Bookcase_2.gltf" id="gp_93_b134b"]
 [ext_resource type="Script" uid="uid://e6jxyx2u3xae" path="res://scripts/editor_tools/level_design_toolkit.gd" id="ldt_scr_1"]
+[ext_resource type="PackedScene" path="res://scenes/town_square_presets_container.tscn" id="ts_presets_cont"]
+[ext_resource type="PackedScene" path="res://scenes/world_map_props_layout.tscn" id="wm_props_layout"]
 [ext_resource type="PackedScene" path="res://scenes/village_layers/VillageWalls.scn" id="vw_scn_1"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_sky"]
@@ -333,72 +319,6 @@ height = 0.14
 top_radius = 1.15
 bottom_radius = 1.35
 height = 0.22
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_mxsxi"]
-size = Vector3(1.844859, 2.6271827, 0.93225527)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_drg8k"]
-size = Vector3(0.517172, 1.0421493, 1.1542345)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_yld4b"]
-size = Vector3(3.0205445, 2.6318257, 1.0597017)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_apthd"]
-size = Vector3(0.698031, 0.89795834, 0.69803095)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_da8fl"]
-size = Vector3(0.7137976, 0.4113229, 0.56699604)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_8xged"]
-size = Vector3(1.0798186, 1.1934973, 1.1644785)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_v5831"]
-size = Vector3(2.0891836, 2.1422958, 2.249401)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_2214g"]
-size = Vector3(0.6946827, 0.5163135, 0.69468266)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_6y5mc"]
-size = Vector3(0.35963455, 0.4854581, 0.35963455)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_xaheq"]
-size = Vector3(2.7766817, 0.5332138, 0.53426707)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_61tpq"]
-size = Vector3(2.7766817, 0.5332138, 0.53426707)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_l513i"]
-size = Vector3(0.5071145, 1.4467922, 0.5111871)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_mgm3i"]
-size = Vector3(0.63314515, 0.732513, 0.63314515)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_c751j"]
-size = Vector3(2.0190969, 0.8946453, 1.024236)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_iolw2"]
-size = Vector3(1.6131077, 2.3922262, 0.25)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_0m0is"]
-size = Vector3(1.6131077, 2.3922262, 0.25)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_6xjbd"]
-size = Vector3(0.8101676, 1.9312706, 0.25)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_7b0s0"]
-size = Vector3(0.25, 0.6481609, 0.38839775)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_mdvjt"]
-size = Vector3(0.25, 0.6481609, 0.38839775)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_2tkop"]
-size = Vector3(0.4423294, 0.46325332, 0.25)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_p8dve"]
-size = Vector3(0.6663673, 1.2504478, 1.0035561)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_j50rg"]
-size = Vector3(0.40657046, 0.35285068, 0.3623832)
 
 [sub_resource type="BoxShape3D" id="gp_BoxShape3D_ujqrf"]
 size = Vector3(2.8484929, 0.8134466, 1.0966624)
@@ -793,9 +713,6 @@ size = Vector3(0.25, 0.6481609, 0.38839775)
 [sub_resource type="BoxShape3D" id="gp_BoxShape3D_wv4yc"]
 size = Vector3(0.25, 0.6481609, 0.38839775)
 
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_payo0"]
-size = Vector3(0.25, 0.6481609, 0.38839775)
-
 [sub_resource type="BoxShape3D" id="gp_BoxShape3D_w8t74"]
 size = Vector3(0.25, 0.6481609, 0.38839775)
 
@@ -813,18 +730,6 @@ size = Vector3(0.25, 0.6481609, 0.38839775)
 
 [sub_resource type="BoxShape3D" id="gp_BoxShape3D_gld4a"]
 size = Vector3(0.25, 0.6481609, 0.38839775)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_8p44j"]
-size = Vector3(0.698031, 0.89795834, 0.69803095)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_qs1o4"]
-size = Vector3(1.0798186, 1.1934973, 1.1644785)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_x86hh"]
-size = Vector3(0.6946827, 0.5163135, 0.69468266)
-
-[sub_resource type="BoxShape3D" id="gp_BoxShape3D_jehsu"]
-size = Vector3(0.698031, 0.89795834, 0.69803095)
 
 [sub_resource type="BoxShape3D" id="gp_BoxShape3D_iblhv"]
 size = Vector3(0.7137976, 0.4113229, 0.56699604)
@@ -3737,4 +3642,8 @@ omni_range = 7.0
 [node name="Scrap_Iron_Barrel" parent="." unique_id=129422581 instance=ExtResource("111_dtn1s")]
 transform = Transform3D(0.9496082, 0, -0.31343937, 0, 1, 0, 0.31343937, 0, 0.9496082, 42.268436, -2.382625, -119.053116)
 
-[node name="TownSquarePresets" parent="." instance=ExtResource("ts_presets_cont")]
+[node name="TownSquarePresets" parent="." unique_id=1756218803 instance=ExtResource("ts_presets_cont")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.080797, -2.345, -70.406044)
+active_preset = 4
+
+[node name="WorldMapProps" parent="." instance=ExtResource("wm_props_layout")]
