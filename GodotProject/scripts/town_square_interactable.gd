@@ -20,6 +20,8 @@ var _light: OmniLight3D = null
 var _flicker_phase: float = 0.0
 
 func _ready() -> void:
+	if not can_process():
+		return
 	_flicker_phase = randf() * TAU
 	if add_collision and not has_node("AutoCollider"):
 		var body := StaticBody3D.new()

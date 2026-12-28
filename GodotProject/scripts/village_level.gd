@@ -781,6 +781,7 @@ func _unhandled_input(event: InputEvent) -> void:
 					player.stand_up()
 					if _props_manager and _props_manager.has_method("release_player_seat"):
 						_props_manager.release_player_seat()
+					_refresh_interact_prompt_text()
 					get_viewport().set_input_as_handled()
 				elif not _nearby_targets.is_empty():
 					var idx := clampi(_selected_target_idx, 0, _nearby_targets.size() - 1)
@@ -818,6 +819,31 @@ func _unhandled_input(event: InputEvent) -> void:
 							_notify_sim_player_prop_action(p_data)
 							_prop_toast_text = "%s: %s" % [str(p_data.get("label", "Prop")), str(p_data.get("message", ""))]
 							_prop_toast_timer = 4.0
+						_refresh_interact_prompt_text()
+					elif target.get("kind", "") == "ts_prop":
+						var ts_node: Node3D = target.get("node", null)
+						if ts_node and is_instance_valid(ts_node):
+							var itype: String = str(target.get("interact_type", ""))
+							if itype == "sit" and player and player.has_method("sit_on_prop"):
+								var seat_info: Dictionary = _find_clear_ts_seat(ts_node, player)
+								var safe_seat_pos: Vector3 = seat_info.get("pos", ts_node.global_position)
+								var seat_rot_y: float = float(seat_info.get("rot_y", 0.0))
+								_prop_toast_timer = 0.0
+								player.sit_on_prop(safe_seat_pos, seat_rot_y, "Sitting_Enter")
+								_refresh_interact_prompt_text()
+							else:
+								var msg: String = str(ts_node.interact()) if ts_node.has_method("interact") else ""
+								if player and player.has_method("play_prop_interact"):
+									var p_anim := "Interact"
+									var dname_l := str(target.get("short", "")).to_lower()
+									if itype == "light_toggle" and ("campfire" in dname_l or "fire" in dname_l or "brazier" in dname_l):
+										p_anim = "Kneel_Warm"
+									elif itype == "notice":
+										p_anim = "Writing"
+									player.play_prop_interact(ts_node.global_position, p_anim)
+								_prop_toast_text = msg
+								_prop_toast_timer = 4.0
+								_refresh_interact_prompt_text()
 					get_viewport().set_input_as_handled()
 			KEY_F4:
 				toggle_collisions_view()
@@ -1309,6 +1335,44 @@ func _update_nearby_npc_prompt() -> void:
 				"short": plabel,
 				"prompt": "[E] %s %s" % [verb, plabel],
 			})
+	for container_name in ["WorldMapProps", "TownSquarePresets"]:
+		var container := get_node_or_null(container_name)
+		if not container or not is_instance_valid(container):
+			continue
+		if container is Node3D and not (container as Node3D).is_visible_in_tree():
+			continue
+		if not container.can_process():
+			continue
+		for child in container.find_children("*", "Node3D", true, false):
+			if not (child is Node3D):
+				continue
+			var n := child as Node3D
+			if not is_instance_valid(n) or not n.has_method("interact"):
+				continue
+			if _is_under_world_map_palette(n):
+				continue
+			if not n.is_visible_in_tree() or not n.can_process():
+				continue
+			var itype: String = str(n.get("interact_type")) if n.get("interact_type") != null else str(n.get_meta("interact_type", "inspect"))
+			if itype == "" or itype == "none":
+				continue
+			var d: float = player.global_position.distance_to(n.global_position)
+			if d <= 3.5:
+				var dname_val = n.get("display_name")
+				var dname: String = str(dname_val) if dname_val != null and str(dname_val) != "" else str(n.get_meta("display_name", ""))
+				if dname == "":
+					var lbl_val = n.get("label")
+					dname = str(lbl_val) if lbl_val != null and str(lbl_val) != "" else str(n.get_meta("label", n.name))
+				var verb := _get_ts_interact_verb(itype)
+				_nearby_targets.append({
+					"kind": "ts_prop",
+					"key": "ts_prop:" + str(n.get_instance_id()),
+					"dist": d,
+					"node": n,
+					"interact_type": itype,
+					"short": dname,
+					"prompt": "[E] %s %s" % [verb, dname],
+				})
 
 	_nearby_targets.sort_custom(func(a: Dictionary, b: Dictionary) -> bool: return float(a["dist"]) < float(b["dist"]))
 	if prev_key != "":
@@ -1324,6 +1388,134 @@ func _update_nearby_npc_prompt() -> void:
 	if _prop_toast_timer > 0.0:
 		_prop_toast_timer -= 0.25
 	_refresh_interact_prompt_text()
+
+func _is_under_world_map_palette(n: Node) -> bool:
+	var cur: Node = n
+	while cur != null:
+		if cur.name == "WorldMapPalette":
+			return true
+		if cur == self:
+			break
+		cur = cur.get_parent()
+	return false
+
+func _get_ts_interact_verb(itype: String) -> String:
+	match itype:
+		"sit":
+			return "Sit on"
+		"light_toggle":
+			return "Toggle"
+		"water":
+			return "Draw water from"
+		"market":
+			return "Browse"
+		"guard":
+			return "Inspect"
+		"notice":
+			return "Read"
+		"inspect":
+			return "Inspect"
+		_:
+			return "Inspect"
+
+func _find_clear_ts_seat(ts_node: Node3D, player: Node3D) -> Dictionary:
+	var fwd := Vector3(ts_node.global_transform.basis.z.x, 0.0, ts_node.global_transform.basis.z.z)
+	if fwd.length_squared() < 0.0001:
+		fwd = Vector3(0.0, 0.0, 1.0)
+	else:
+		fwd = fwd.normalized()
+	var right: Vector3 = Vector3.UP.cross(fwd).normalized()
+
+	var col_sz: Variant = ts_node.get("collision_size")
+	var col_x: float = float((col_sz as Vector3).x) if col_sz is Vector3 else 1.5
+	var col_z: float = float((col_sz as Vector3).z) if col_sz is Vector3 else 0.6
+	var diag_dir_p: Vector3 = (fwd + right).normalized()
+	var diag_dir_m: Vector3 = (fwd - right).normalized()
+	var diag_dist: float = maxf(col_x, col_z) * 0.5 + 0.45
+
+	var candidates: Array[Dictionary] = [
+		{"dir": fwd, "dist": col_z * 0.5 + 0.42},
+		{"dir": -fwd, "dist": col_z * 0.5 + 0.42},
+		{"dir": right, "dist": col_x * 0.5 + 0.42},
+		{"dir": -right, "dist": col_x * 0.5 + 0.42},
+		{"dir": fwd, "dist": col_z * 0.5 + 0.58},
+		{"dir": -fwd, "dist": col_z * 0.5 + 0.58},
+		{"dir": diag_dir_p, "dist": diag_dist},
+		{"dir": diag_dir_m, "dist": diag_dist},
+	]
+
+	var base_pos: Vector3 = ts_node.global_position
+	var world_3d: World3D = get_world_3d()
+	var space: PhysicsDirectSpaceState3D = world_3d.direct_space_state if world_3d else null
+	var terrain: Node = get_node_or_null("Terrain3D")
+	var t_data = terrain.get_data() if (terrain and terrain.has_method("get_data")) else null
+
+	var exclude_rids: Array[RID] = []
+	if player is CollisionObject3D:
+		var player_rid: RID = (player as CollisionObject3D).get_rid()
+		if player_rid.is_valid():
+			exclude_rids.append(player_rid)
+
+	var cap_shape := CapsuleShape3D.new()
+	cap_shape.radius = 0.36
+	cap_shape.height = 1.75
+
+	var fallback_pos: Vector3 = base_pos + fwd * (col_z * 0.5 + 0.42)
+	var fallback_rot: float = atan2(fwd.x, fwd.z)
+
+	var base_th: float = NAN
+	var has_base_terrain: bool = false
+	if t_data:
+		var bh: float = float(t_data.get_height(base_pos))
+		if is_finite(bh) and not is_nan(bh) and bh > -100.0:
+			base_th = bh
+			has_base_terrain = true
+	var on_elevated_deck: bool = (not has_base_terrain) or (base_pos.y > base_th + 0.15)
+
+	for c in candidates:
+		var dir: Vector3 = c["dir"]
+		var dist: float = float(c["dist"])
+		var cand: Vector3 = base_pos + dir * dist
+
+		var ground_y: float = base_pos.y
+		var has_ground: bool = false
+		if t_data:
+			var ch: float = float(t_data.get_height(cand))
+			if is_finite(ch) and not is_nan(ch) and ch > -100.0:
+				ground_y = ch
+				has_ground = true
+		if space and on_elevated_deck:
+			var ray_q := PhysicsRayQueryParameters3D.create(
+				Vector3(cand.x, base_pos.y + 1.5, cand.z),
+				Vector3(cand.x, base_pos.y - 1.5, cand.z),
+				1,
+				exclude_rids
+			)
+			var ray_hit: Dictionary = space.intersect_ray(ray_q)
+			if not ray_hit.is_empty():
+				var hy: float = float((ray_hit["position"] as Vector3).y)
+				var hny: float = float((ray_hit["normal"] as Vector3).y)
+				if is_finite(hy) and not is_nan(hy) and hny >= 0.75 and absf(hy - base_pos.y) <= 0.45:
+					ground_y = hy
+					has_ground = true
+		if has_ground:
+			if absf(ground_y - base_pos.y) > 0.45:
+				continue
+			cand.y = ground_y
+
+		if space:
+			var shape_q := PhysicsShapeQueryParameters3D.new()
+			shape_q.shape = cap_shape
+			shape_q.transform = Transform3D(Basis.IDENTITY, cand + Vector3(0.0, 0.90, 0.0))
+			shape_q.collision_mask = 1
+			shape_q.exclude = exclude_rids
+			var hits: Array[Dictionary] = space.intersect_shape(shape_q, 1)
+			if hits.is_empty():
+				return {"pos": cand, "rot_y": atan2(dir.x, dir.z)}
+		else:
+			return {"pos": cand, "rot_y": atan2(dir.x, dir.z)}
+
+	return {"pos": fallback_pos, "rot_y": fallback_rot}
 
 func _refresh_interact_prompt_text() -> void:
 	var player = get_node_or_null("Player")
